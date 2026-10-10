@@ -1,0 +1,13 @@
+{
+  "split": "val",
+  "metrics/precision(B)": 0.9790651590979191,
+  "metrics/recall(B)": 0.973264540337711,
+  "metrics/mAP50(B)": 0.9854494543381481,
+  "metrics/mAP50-95(B)": 0.7137928790858357,
+  "fitness": 0.7409585366110669,
+  "speed": {
+    "preprocess_ms": 0.256172722735363,
+    "inference_ms": 11.384083378699518,
+    "postprocess_ms": 0.7537620857663868
+  }
+}

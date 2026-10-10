@@ -1,0 +1,5 @@
+engine,scale,workload,repeat,elapsed_s,rowcount,ts_run,preview,error
+spark,s50K,w1,0,181.4309,500,2026-06-08T15:13:06+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 417}, {'camera_id': 1, 'hour': 8, 'count': 407}, {'camera_id': 2, 'hour': 8, 'count': 302}, {'camera_id': 3, 'hour': 8, 'count': 336}, {'camera_id': 4, 'hour': 8,",
+spark,s50K,w5,0,269.1215,100,2026-06-08T15:17:14+00:00,"[{'items': [0], 'freq': 417}, {'items': [1], 'freq': 407}, {'items': [1, 0], 'freq': 404}, {'items': [3], 'freq': 335}, {'items': [6], 'freq': 315}]",
+postgres,s50K,w1,0,0.0665,500,2026-06-08T15:17:17+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 417}, {'camera_id': 1, 'hour': 8, 'n': 407}, {'camera_id': 2, 'hour': 8, 'n': 302}, {'camera_id': 3, 'hour': 8, 'n': 336}, {'camera_id': 4, 'hour': 8, 'n': 285}]",
+postgres,s50K,w5,0,0.9365,100,2026-06-08T15:17:18+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 404}, {'c1': 14, 'c2': 19, 'n_placas': 312}, {'c1': 19, 'c2': 20, 'n_placas': 311}, {'c1': 21, 'c2': 22, 'n_placas': 310}, {'c1': 14, 'c2': 20, 'n_placas': 309}]",

@@ -1,0 +1,51 @@
+data_dir: data/sim_pereira
+results_dir: analytics/results
+
+postgres:
+  dsn: "postgresql://tesis:tesis@localhost:5432/tesis"
+  table: detections
+  work_mem: "1GB"
+  max_parallel_workers_per_gather: 4
+
+spark:
+  master: "local[*]"
+  app_name: "tesis-bench"
+  driver_memory: "8g"
+  shuffle_partitions: 200
+  max_partition_bytes: "128MB"
+
+bench:
+  repeats: 3
+  warmup: 1
+  timeout_seconds: 3600
+
+# Escalas se construyen como rangos de fechas; el ratio observado es ~8.06 M filas/dia.
+scales:
+  s100K:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-07T08:20:00"   # ~20 min -> ~100 K filas
+  s500K:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-07T09:30:00"   # ~1.5 horas -> ~500 K filas
+  s1M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-07T11:00:00"   # ~3 horas -> ~1 M filas
+  s10M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-08T14:00:00"   # ~30 horas -> ~10 M filas
+  s50M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-13T13:00:00"   # ~6.2 dias -> ~50 M filas
+  s100M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-19T18:00:00"
+  s1B:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-09-08T08:00:00"
+
+workload_params:
+  w3_plate: PBB926  # placa con mas detecciones en el dataset (~121)
+  w4_window_seconds: 120
+  w5_min_support: 0.05
+  w5_min_confidence: 0.5
+  w5_min_support_abs_sql: 50  # umbral absoluto para variante SQL

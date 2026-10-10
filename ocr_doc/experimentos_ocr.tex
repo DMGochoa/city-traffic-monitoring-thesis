@@ -1,0 +1,299 @@
+% =============================================================================
+%  Experimento de OCR comparativo — sección EXPERIMENTOS de tesis_Diego.tex
+%
+%  Para incluir mediante:
+%      \input{ocr_doc/experimentos_ocr.tex}
+%
+%  Cubre el diseño y montaje del experimento, no los resultados.
+%  Los resultados están en output2/objetivo_1_ocr_secciones.tex.
+%
+%  Dependencias del preámbulo: graphicx, float, hyperref, enumitem (opcional).
+% =============================================================================
+
+\subsection{Diseño del experimento de OCR}
+\label{sub:exp_ocr_diseno}
+
+El objetivo del experimento es comparar empíricamente cuatro motores
+distintos de reconocimiento óptico de caracteres aplicados a placas
+vehiculares colombianas extraídas de un video real, con el fin de
+identificar el que ofrece la mejor combinación de \textit{accuracy},
+robustez y latencia para el sistema final de gestión de tráfico
+propuesto en el Objetivo~1. La hipótesis de trabajo es que un modelo
+multimodal de propósito general (Gemma~4) o un modelo OCR especializado
+(OLMoCR) puede superar a las soluciones clásicas (Tesseract, EasyOCR)
+en escenarios de placas reducidas y degradadas, a costa de una mayor
+latencia de inferencia.
+
+El experimento se diseñó como un estudio comparativo controlado:
+todos los motores procesan el \emph{mismo} conjunto de imágenes, bajo
+las \emph{mismas} condiciones de hardware, y son evaluados con un
+único \textit{ground truth} construido manualmente sobre cada crop. Las
+métricas seleccionadas (\textit{accuracy} exacto, CER, recall de vacíos,
+latencia por imagen) se eligieron para capturar tanto la calidad del
+reconocimiento (¿cuándo acierta?) como el patrón de error (¿cómo
+falla cuando se equivoca?) y la viabilidad operativa (¿es lo
+suficientemente rápido?).
+
+La figura~\ref{fig:pipeline_exp_ocr} sintetiza el diseño completo del
+experimento, desde la entrada de video hasta la generación del reporte
+comparativo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{ocr_doc/figures/pipeline_experimento.png}
+    \caption{Diagrama de bloques del experimento de comparación de
+    motores de OCR. Las cajas amarillas indican entradas/salidas
+    finales, las azules procesamiento automático, las verdes artefactos
+    persistidos en disco y la rosa la única intervención humana del
+    proceso (etiquetado manual del \textit{ground truth}).}
+    \label{fig:pipeline_exp_ocr}
+\end{figure}
+
+\subsection{Conjunto de evaluación}
+\label{sub:exp_ocr_dataset}
+
+Como entrada del experimento se utilizó el fragmento \texttt{carros.mp4},
+filmado en una vía urbana de Pereira con una cámara fija ubicada sobre
+una calzada, con resolución $1280\times 720$ píxeles y un total de
+2\,059 \textit{frames}. El video contiene vehículos en movimiento con
+distintos ángulos respecto a la cámara, distintas distancias y diversos
+grados de oclusión.
+
+Las placas evaluadas no se eligieron manualmente sino que se derivan
+del propio proceso de detección, lo cual evita sesgos de muestreo y
+hace que el conjunto de evaluación refleje las condiciones reales en
+las que opera el sistema:
+
+\begin{enumerate}
+    \item El detector YOLOv8m descrito en la sección anterior se
+    ejecutó sobre cada \textit{frame} del video, con un umbral de
+    confianza de 0.5.
+    \item El método \texttt{model.track()} de Ultralytics, configurado
+    con \textit{ByteTrack} (\texttt{bytetrack.yaml}), asignó un
+    identificador estable a cada placa entre \textit{frames} sucesivos.
+    \item Para cada identificador único de seguimiento se conservó un
+    único recorte: el \textit{frame} en el cual la detección maximiza
+    el puntaje compuesto $\text{score} = \text{conf}\times
+    \sqrt{\text{área}}$, lo cual favorece detecciones grandes y de
+    alta confianza.
+    \item Al \textit{bounding box} seleccionado se le aplicó un
+    \textit{padding} del 5\,\% antes de recortar la imagen, para
+    compensar imprecisiones en los bordes; el resultado se guardó
+    como PNG en \texttt{plate-ocr/data/trusted/crops/}.
+\end{enumerate}
+
+El proceso produjo \textbf{27 placas únicas} de áreas comprendidas
+entre 904 y 17\,334 píxeles cuadrados, con una mediana de
+7\,453\,px$^2$. Esta gran dispersión es intencional: incluye casos
+``fáciles'' (placa cercana, frontal, bien iluminada) y casos
+``difíciles'' (placa pequeña, en ángulo, con reflejos), lo cual permite
+caracterizar el comportamiento de los motores en todo el rango de
+condiciones esperadas en producción.
+
+\subsection{Motores de OCR evaluados}
+\label{sub:exp_ocr_motores}
+
+Los cuatro motores se eligieron para cubrir un espectro representativo
+de soluciones disponibles: una librería clásica de OCR, un sistema
+moderno basado en redes neuronales especializado en escenas, un modelo
+multimodal grande de propósito general, y un modelo grande
+especializado en OCR. Cada uno se invoca a través de una interfaz
+uniforme \texttt{OCREngine.predict(image\_path) $\to$ OCRResult},
+implementada en el módulo \texttt{plate-ocr/src/ocr\_engines.py}, lo
+que permite comparar bajo el mismo protocolo. La
+tabla~\ref{tab:motores_ocr_setup} resume las configuraciones de cada
+motor.
+
+\begin{table}[H]
+\centering
+\caption{Motores de OCR evaluados y su configuración. Las latencias se
+reportan en la sección de resultados.}
+\label{tab:motores_ocr_setup}
+\begin{tabular}{lll}
+\hline
+\textbf{Motor} & \textbf{Tipo} & \textbf{Configuración relevante} \\
+\hline
+Tesseract 5.5 & OCR clásico & \texttt{--psm 7}; \textit{whitelist} \\
+              & (binario externo) & \texttt{[A-Z0-9]}; preprocesamiento \\
+              & & \emph{grayscale + autocontrast + upscale} \\
+EasyOCR 1.7.2 & Red CRNN + detector & Idioma \texttt{en}; GPU habilitado \\
+              & & (acelera con CUDA); selección \\
+              & & del \textit{detection} de mayor score \\
+Gemma 4 E2B & LLM multimodal & Servido por LM~Studio; API \\
+              & (2\,B parámetros) & compatible con OpenAI;
+              \\
+              & con \textit{thinking} & \texttt{max\_tokens=512}; $T=0$ \\
+OLMoCR 2 7B & LLM especializado & Servido por LM~Studio;
+              \\
+              & en OCR  & \texttt{max\_tokens=256}; $T=0$ \\
+              & (7\,B parámetros) & \\
+\hline
+\end{tabular}
+\end{table}
+
+Los dos motores basados en LLM (Gemma~4 y OLMoCR) reciben la imagen
+codificada en base64 dentro de un \textit{data URI} y un mismo
+\textit{prompt} en español que solicita la placa en formato
+\texttt{XXX\#\#\#} o cadena vacía si no es legible. La configuración
+del servidor LM~Studio y el identificador exacto de modelo se controlan
+mediante variables de entorno
+(\texttt{LMSTUDIO\_BASE\_URL}, \texttt{LMSTUDIO\_API\_KEY}) y el
+archivo \texttt{plate-ocr/config/config\_ocr.yaml}, lo cual permite
+añadir nuevos motores compatibles con la API simplemente declarando
+su clave \texttt{lmstudio\_model}.
+
+Cada predicción cruda atraviesa una etapa común de
+\textbf{normalización posicional} al formato colombiano: el texto se
+convierte a mayúsculas, se filtra a \texttt{[A-Z0-9]} y se busca una
+ventana de seis caracteres cuyos primeros tres puedan interpretarse
+como letras (corrigiendo confusiones \texttt{0$\to$O},
+\texttt{1$\to$I}, \texttt{5$\to$S}, etc.) y los últimos tres como
+dígitos (con la transformación inversa). Si ningún ventana satisface
+el patrón \texttt{[A-Z]\{3\}\textbackslash d\{3\}} se devuelve cadena
+vacía. Como salvaguarda adicional, si el texto crudo supera 15
+caracteres alfanuméricos se descarta sin buscar (cap defensivo que
+filtra alucinaciones de los LLM, como el eco del propio
+\textit{prompt}).
+
+\subsection{Implementación del pipeline}
+\label{sub:exp_ocr_pipeline}
+
+El experimento se materializa en cuatro \textit{scripts} ejecutables
+independientes ubicados en \texttt{plate-ocr/src/}, que se comunican
+exclusivamente a través de archivos \texttt{CSV} sobre disco. Esta
+separación garantiza \emph{idempotencia} (re-ejecutar un \textit{script}
+no duplica trabajo, sólo procesa lo pendiente), \emph{trazabilidad}
+(cada artefacto intermedio es inspeccionable manualmente) y
+\emph{flexibilidad} (cada etapa puede sustituirse o repetirse sin
+recorrer las anteriores).
+
+\begin{description}[leftmargin=2em]
+    \item[\texttt{extract\_crops.py}] Lee el video y produce
+    \texttt{tracks.csv} con metadatos de las 27 placas únicas
+    detectadas, junto con los PNG correspondientes en
+    \texttt{data/trusted/crops/}. Re-ejecutarse con la bandera
+    \texttt{--force} regenera todo desde cero.
+    \item[\texttt{run\_ocr.py}] Recorre \texttt{tracks.csv} y, para
+    cada combinación \texttt{(crop, motor)} aún no presente en
+    \texttt{predictions.csv}, ejecuta el motor sobre el crop y
+    \textit{appendea} una fila al CSV. La bandera \texttt{--engines}
+    permite limitar la ejecución a un subconjunto (por ejemplo, para
+    repetir un motor con configuración modificada).
+    \item[\texttt{review\_gui.py}] Interfaz gráfica Tkinter que
+    presenta cada crop con sus predicciones automáticas en gris y
+    solicita al evaluador la placa real. Las respuestas se persisten
+    inmediatamente en \texttt{reviewed.csv}; cerrar y reabrir la
+    ventana retoma exactamente desde el último crop pendiente.
+    \item[\texttt{evaluate\_ocr.py}] Combina \texttt{predictions.csv}
+    y \texttt{reviewed.csv} mediante un \textit{join} por
+    \texttt{crop\_path}, calcula las métricas por motor y produce
+    \texttt{evaluation\_report.json} más una tabla \texttt{.tex}
+    lista para incluir en este documento.
+\end{description}
+
+\subsection{Protocolo de evaluación}
+\label{sub:exp_ocr_metricas}
+
+Sobre los 108 pares
+$(\text{crop}, \text{motor})$ resultantes ($27 \times 4$) se calculan
+cuatro métricas:
+
+\begin{itemize}
+    \item \textbf{Accuracy exacto}: fracción de crops en los que la
+    predicción normalizada coincide carácter a carácter con el
+    \textit{ground truth}. Considera correctos tanto los pares
+    $(\text{pred}, \text{gt})$ no vacíos iguales como los pares
+    ambos vacíos. Es la métrica más estricta porque cualquier error
+    de un solo dígito cuenta como fallo.
+    \item \textbf{Character Error Rate (CER)}: distancia de
+    Levenshtein entre la predicción normalizada y el \textit{ground
+    truth}, dividida por la longitud del \textit{ground truth}. Captura
+    la \emph{magnitud} del error: una predicción que difiere en un
+    solo carácter tiene CER de $1/6 \approx 0.167$, mientras que una
+    predicción totalmente errada tiene CER $\ge 1.0$. Es complementaria
+    al \textit{accuracy} y útil para distinguir motores que casi
+    aciertan de motores que fallan completamente.
+    \item \textbf{Recall de vacíos}: de los crops cuyo \textit{ground
+    truth} es cadena vacía (placa no legible), proporción en los que
+    el motor también devolvió cadena vacía. Mide la capacidad del
+    motor de \emph{no inventar} placas cuando no hay nada que leer.
+    \item \textbf{Latencia promedio}: tiempo en milisegundos por crop,
+    medido con \texttt{time.perf\_counter()} alrededor de la
+    llamada al motor, incluyendo la conversión de imagen (en el caso
+    de los LLM, base64 + envío HTTP) pero excluyendo la inicialización
+    del modelo, que es un costo único.
+\end{itemize}
+
+El \textit{ground truth} se obtuvo con un protocolo manual estricto:
+el evaluador (autor de la tesis) observó cada uno de los 27 crops a
+través de la interfaz gráfica y registró la placa real. En crops cuya
+placa no se podía leer con confianza (debido a su tamaño, ángulo u
+oclusión) se registró cadena vacía. La interfaz mostró simultáneamente
+las predicciones de los cuatro motores en color gris para evitar
+introducir sesgo: el evaluador podía verlas pero el campo de entrada
+permanecía siempre vacío al inicio. La validación visual del formato
+(verde si el texto introducido cumple \texttt{XXX\#\#\#}, rojo en caso
+contrario) ayudó a detectar errores de tipeo.
+
+\subsection{Entorno de ejecución}
+\label{sub:exp_ocr_entorno}
+
+El experimento se ejecutó sobre la misma estación de trabajo descrita
+en la sección de detección: GPU NVIDIA RTX~4060~Ti (16\,GB de VRAM),
+Windows~11 Pro, Python~3.11, PyTorch~2.1.2 + CUDA~12.1.
+La tabla~\ref{tab:soft_ocr} enumera las versiones de las dependencias
+relevantes; el listado completo se incluye en
+\texttt{plate-ocr/requirements\_ocr.txt}.
+
+\begin{table}[H]
+\centering
+\caption{Versiones de software utilizadas en el experimento de OCR.}
+\label{tab:soft_ocr}
+\begin{tabular}{ll}
+\hline
+\textbf{Componente} & \textbf{Versión} \\
+\hline
+Python & 3.11 \\
+PyTorch & 2.1.2 (CUDA 12.1) \\
+Ultralytics & 8.1.3 \\
+OpenCV (\texttt{opencv-python-headless}) & 4.10.0.84 \\
+NumPy & 1.26.4 \\
+Tesseract (binario) & 5.5.0 \\
+pytesseract & 0.3.13 \\
+EasyOCR & 1.7.2 \\
+LM~Studio & servidor local (API compatible OpenAI) \\
+\texttt{openai} (cliente Python) & 2.37 \\
+Modelo Gemma~4 E2B & \texttt{google/gemma-4-e2b} \\
+Modelo OLMoCR 2 7B & \texttt{allenai/olmocr-2-7b} \\
+\hline
+\end{tabular}
+\end{table}
+
+Los modelos basados en LLM se sirven localmente con LM~Studio en el
+puerto~1234 a través de una API compatible con OpenAI, lo cual
+permite acceder a ellos con la misma librería cliente
+(\texttt{openai}) que se usaría con el servicio comercial. Toda la
+inferencia ocurre en la máquina del evaluador, sin envío de imágenes a
+servicios externos, lo cual es consistente con el requisito de
+privacidad asociado a las imágenes de placas vehiculares.
+
+\subsection{Reproducibilidad}
+\label{sub:exp_ocr_repro}
+
+La totalidad del experimento puede reproducirse con los cuatro
+comandos siguientes desde la raíz del repositorio, ejecutados en
+orden:
+
+\begin{verbatim}
+.\venv\Scripts\python plate-ocr\src\extract_crops.py
+.\venv\Scripts\python plate-ocr\src\run_ocr.py
+.\venv\Scripts\python plate-ocr\src\review_gui.py
+.\venv\Scripts\python plate-ocr\src\evaluate_ocr.py
+\end{verbatim}
+
+El primer paso requiere los pesos \texttt{runs/plate\_train/weights/best.pt}
+generados en la sección anterior; el segundo paso requiere que LM~Studio
+esté ejecutándose con los modelos cargados; el tercero requiere
+interacción humana; y el cuarto produce los resultados finales que se
+discuten en la sección~\ref{sec:resultados} (incluidos en
+\texttt{output2/objetivo\_1\_ocr\_secciones.tex}).

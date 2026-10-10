@@ -1,0 +1,33 @@
+{
+  "_descripcion": "Estadisticas reales del dataset cargado en PostgreSQL (tabla detections), extraidas el 2026-06-08 para anclar la seccion de datos del informe. El Parquet completo simula ~1B filas / 124 dias; en Postgres se cargo la ventana s100M (~12.4 dias) que cubre con holgura todas las escalas del benchmark (s50K..s15M, todas inician 2026-05-07T08:00).",
+  "filas_totales": 100225733,
+  "placas_distintas": 3180285,
+  "camaras": 500,
+  "timestamp_min": "2026-05-07T08:00:00+00:00",
+  "timestamp_max": "2026-05-19T17:59:59+00:00",
+  "dias_cargados": 12.41,
+  "ratio_filas_por_dia": 8060000,
+  "vehicle_type": {
+    "car": 78163121,
+    "motorcycle": 18050737,
+    "truck": 4011875
+  },
+  "vehicle_type_pct": {
+    "car": 0.7799,
+    "motorcycle": 0.1801,
+    "truck": 0.0400
+  },
+  "ciudad": "Pereira, Risaralda, Colombia",
+  "fuente_grafo": "OSMnx (network_type=drive)",
+  "parquet_size_gb": 10.83,
+  "parquet_particion": "Hive year=/month=/day=/hour=",
+  "simulacion_config": {
+    "num_cameras": 500,
+    "min_cars": 2000,
+    "max_cars": 3000,
+    "dt_seconds": 1.0,
+    "speed_kmh_range": [25.0, 60.0],
+    "seed": 42,
+    "start_time": "2026-05-07T08:00:00"
+  }
+}

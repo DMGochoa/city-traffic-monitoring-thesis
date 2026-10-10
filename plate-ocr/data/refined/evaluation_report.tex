@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{Comparación de motores de OCR sobre los crops generados por el modelo de detección. Resultados sobre 27 placas etiquetadas manualmente.}
+\label{tab:ocr_comparativa}
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Motor} & \textbf{N} & \textbf{Accuracy} & \textbf{CER} & \textbf{Latencia (ms)} & \textbf{Recall vacíos} \\
+\hline
+EasyOCR & 27 & 0.593 & 0.272 & 67.5 & 1.00 \\
+Gemma (LM Studio) & 27 & 0.815 & 0.154 & 2898.9 & 1.00 \\
+Tesseract & 27 & 0.222 & 0.778 & 114.1 & 1.00 \\
+olmocr & 27 & 0.778 & 0.086 & 522.6 & 1.00 \\
+\hline
+\end{tabular}
+\end{table}

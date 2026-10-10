@@ -1,0 +1,283 @@
+% =============================================================================
+%  Experimento de detección de placas — sección EXPERIMENTOS de tesis_Diego.tex
+%
+%  Para incluir mediante:
+%      \input{deteccion_doc/experimentos_deteccion.tex}
+%
+%  Cubre el diseño y montaje del experimento de entrenamiento del detector,
+%  no los resultados. Los resultados están en output/objetivo_1_secciones.tex.
+%
+%  Dependencias del preámbulo: graphicx, float, enumitem (opcional para
+%  \begin{description}[leftmargin=2em]; reemplazar por \begin{description}
+%  plano si no se quiere agregar el paquete).
+% =============================================================================
+
+\subsection{Diseño del experimento de detección}
+\label{sub:exp_det_diseno}
+
+El objetivo del experimento es entrenar un modelo de detección capaz de
+localizar placas vehiculares en imágenes urbanas con suficiente precisión
+y velocidad para alimentar la cadena posterior de seguimiento y OCR.
+La hipótesis de trabajo es que un esquema de \textit{fine-tuning}
+sobre pesos preentrenados en COCO converge más rápido y a una mejor
+solución que un entrenamiento desde cero, porque las representaciones
+de bajo nivel aprendidas en COCO (bordes, texturas, formas regulares)
+son transferibles al dominio de placas, que comparte con COCO las
+condiciones de captura (escenas urbanas, iluminación natural, escalas
+comparables).
+
+El experimento se diseñó como un entrenamiento supervisado controlado:
+una arquitectura única (YOLOv8m), un conjunto de datos fijo con
+particiones explícitas \emph{train/valid/test}, un protocolo de
+optimización predefinido y un mecanismo de \emph{early stopping} para
+evitar tanto sobreajuste como gasto computacional innecesario. Las
+métricas seleccionadas (precisión, \textit{recall}, mAP@0.5,
+mAP@0.5:0.95 y velocidad de inferencia) cubren los aspectos
+relevantes para producción: calidad de la localización, robustez al
+umbral de IoU y viabilidad operativa.
+
+La figura~\ref{fig:pipeline_exp_det} sintetiza el diseño completo del
+experimento, desde la carga del \textit{dataset} hasta la generación
+de los reportes de evaluación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{deteccion_doc/figures/pipeline_experimento_deteccion.png}
+    \caption{Diagrama de bloques del experimento de entrenamiento del
+    detector. Cajas amarillas indican entradas/salidas finales, azules
+    componentes del modelo, verdes artefactos persistidos en disco,
+    naranjas mecanismos de control y violetas \textit{hooks} de
+    \textit{post-procesamiento} de la librería.}
+    \label{fig:pipeline_exp_det}
+\end{figure}
+
+\subsection{Conjunto de datos}
+\label{sub:exp_det_dataset}
+
+Se utilizó el conjunto público
+\textit{license-plate-recognition-rxg4e}, versión~4, alojado en
+Roboflow Universe \cite{roboflow_license_plate}. El \textit{dataset}
+se descarga en formato YOLO con anotaciones de una sola clase
+(\texttt{plate}) y particiones predefinidas que se respetan tal cual
+para evitar fugas entre subconjuntos. La
+tabla~\ref{tab:dataset_det_exp} resume la composición.
+
+\begin{table}[H]
+\centering
+\caption{Composición del conjunto de datos
+\textit{license-plate-recognition-rxg4e v4} utilizado para entrenar
+el detector.}
+\label{tab:dataset_det_exp}
+\begin{tabular}{lcc}
+\hline
+\textbf{Partición} & \textbf{Imágenes} & \textbf{Uso} \\
+\hline
+\texttt{train} & 21\,173 & Optimización de los pesos \\
+\texttt{valid} & 2\,046  & Selección del mejor modelo (\textit{early stopping}) \\
+\texttt{test}  & 1\,019  & Evaluación final no sesgada \\
+\hline
+\textbf{Total} & 24\,238 & --- \\
+\hline
+\end{tabular}
+\end{table}
+
+El archivo de configuración del \textit{dataset}
+(\texttt{plate-detection/config/config\_plate.yaml}) declara las rutas
+relativas a las tres particiones y la única clase, siguiendo el
+formato que espera Ultralytics. Las imágenes vienen redimensionadas a
+$640\times 640$ y aumentadas en tiempo de \textit{offline} ($\times 3$)
+por la propia plataforma Roboflow.
+
+\subsection{Arquitectura y estrategia de aprendizaje}
+\label{sub:exp_det_arquitectura}
+
+Se eligió la variante \textbf{YOLOv8m} de la familia
+YOLOv8~\cite{ultralytics2023yolov8} como compromiso entre exactitud y
+costo computacional: con $\approx 25.9$\,M parámetros ofrece el
+desempeño suficiente para placas en escenas urbanas reales sin requerir
+una GPU \textit{flagship} y manteniendo márgenes de tiempo aptos para
+operación en línea con el resto de la cadena (seguimiento, OCR).
+
+La estrategia de aprendizaje es \textbf{transferencia de
+conocimiento} a partir de los pesos preentrenados sobre COCO
+(\texttt{yolov8m.pt}, distribuidos por Ultralytics). Al inicio del
+entrenamiento se carga el modelo con todos sus pesos inicializados al
+valor preentrenado y se permite que toda la red se ajuste durante el
+\textit{fine-tuning} (sin congelar capas), pues las clases de COCO
+incluyen vehículos y otros objetos con texturas y escalas similares a
+las placas.
+
+Para mitigar fugas de memoria en GPU durante la serialización de
+\textit{checkpoints}, se registró un \textit{callback}
+\texttt{on\_model\_save} que ejecuta
+\texttt{torch.cuda.empty\_cache()} y \texttt{gc.collect()}
+inmediatamente después de cada escritura de \texttt{last.pt} /
+\texttt{best.pt} / \texttt{epochN.pt}. Esta intervención no modifica
+el entrenamiento numéricamente pero permite sostener trayectorias
+largas en GPUs de gama media.
+
+\subsection{Configuración del entrenamiento}
+\label{sub:exp_det_config}
+
+La configuración exacta utilizada se preserva como artefacto del
+entrenamiento en \texttt{runs/plate\_train/args.yaml}, generado
+automáticamente por Ultralytics. La
+tabla~\ref{tab:hp_det_exp} reúne los hiperparámetros más relevantes
+agrupados por familia.
+
+\begin{table}[H]
+\centering
+\caption{Hiperparámetros del entrenamiento de YOLOv8m.}
+\label{tab:hp_det_exp}
+\begin{tabular}{ll}
+\hline
+\textbf{Familia / Parámetro} & \textbf{Valor} \\
+\hline
+\multicolumn{2}{l}{\textit{Bucle de entrenamiento}} \\
+\quad Épocas máximas & 100 \\
+\quad Paciencia (\textit{early stopping}) & 25 \\
+\quad Tamaño de lote (\textit{batch}) & 24 \\
+\quad Resolución de entrada & $640 \times 640$ \\
+\quad Precisión mixta (AMP) & habilitada \\
+\quad Caché de imágenes & disco \\
+\quad Semilla & 0 (\texttt{deterministic = true}) \\
+\hline
+\multicolumn{2}{l}{\textit{Optimizador}} \\
+\quad Selección & \texttt{auto} (resuelto a SGD por Ultralytics) \\
+\quad Tasa inicial (\texttt{lr0}) & 0.01 \\
+\quad Factor final (\texttt{lrf}) & 0.01 \\
+\quad Momento & 0.937 \\
+\quad \textit{Weight decay} & 0.0005 \\
+\quad Épocas de \textit{warmup} & 3.0 \\
+\hline
+\multicolumn{2}{l}{\textit{Función de pérdida}} \\
+\quad Peso de la caja (\texttt{box}) & 7.5 \\
+\quad Peso de la clase (\texttt{cls}) & 0.5 \\
+\quad Peso del DFL (\texttt{dfl}) & 1.5 \\
+\hline
+\multicolumn{2}{l}{\textit{Aumentos de datos}} \\
+\quad \texttt{mosaic} & 1.0 (desactivado en las últimas 10 épocas) \\
+\quad \texttt{fliplr} & 0.5 \\
+\quad HSV (h, s, v) & 0.015, 0.7, 0.4 \\
+\quad Escala / traslación / rotación & 0.5 / 0.1 / 0 \\
+\quad Estrategia adicional & RandAugment + erasing (0.4) \\
+\hline
+\multicolumn{2}{l}{\textit{Persistencia de \textit{checkpoints}}} \\
+\quad \texttt{save\_period} & 10 (e.g.\ \texttt{epoch10.pt}, \texttt{epoch20.pt}\ldots) \\
+\quad \texttt{best.pt} y \texttt{last.pt} & cada época \\
+\hline
+\end{tabular}
+\end{table}
+
+El bucle de entrenamiento se invoca con \texttt{model.train(\dots)}
+sobre la instancia \texttt{YOLO('yolov8m.pt')}. El \textit{script}
+\texttt{plate-detection/main.py} detecta automáticamente si existe un
+\texttt{last.pt} previo y, en ese caso, reanuda el entrenamiento desde
+el último \textit{checkpoint} guardado, lo cual permite continuar
+trayectorias interrumpidas sin pérdida de estado.
+
+El cierre del aumento \emph{mosaic} en las últimas diez épocas
+(\texttt{close\_mosaic = 10}) es una práctica recomendada de
+Ultralytics: las primeras épocas se benefician del aumento agresivo
+para generalizar, pero las últimas se ajustan mejor a las
+distribuciones reales sin él.
+
+\subsection{Protocolo de evaluación}
+\label{sub:exp_det_evaluacion}
+
+Las métricas estándar de detección de objetos se calculan sobre las
+particiones \texttt{valid} y \texttt{test} mediante el método
+\texttt{model.val()} de Ultralytics, que produce los siguientes
+descriptores:
+
+\begin{description}[leftmargin=2em]
+    \item[Precisión y \textit{Recall} (B)] Calculados con el umbral
+    de IoU por defecto $0.7$ y agrupados con la abreviatura
+    \texttt{B} para indicar que corresponden al modo \texttt{box} (no
+    máscaras).
+    \item[mAP@0.5] \textit{Mean Average Precision} con umbral de
+    coincidencia IoU $\ge 0.5$. Captura la calidad de localización
+    \emph{aproximada}: una detección que cae sobre el objeto correcto
+    se cuenta como acierto aunque el cuadro no sea estrecho.
+    \item[mAP@0.5:0.95] \textit{Mean Average Precision} promediada
+    sobre umbrales de IoU desde $0.5$ hasta $0.95$ en pasos de
+    $0.05$. Penaliza desplazamientos pequeños del cuadro respecto al
+    \textit{ground truth} y es la métrica oficial de COCO.
+    \item[\textit{Fitness}] Combinación ponderada de las métricas
+    anteriores usada internamente por Ultralytics como criterio único
+    de selección del mejor modelo durante el \textit{early stopping}.
+    \item[Velocidad] Tiempos medios en milisegundos por imagen para
+    las fases de preprocesamiento, inferencia y postprocesamiento. La
+    suma reportada permite estimar el rendimiento sostenido (FPS).
+\end{description}
+
+Los resultados de cada evaluación se guardan en
+\texttt{runs/plate\_eval\_val/} y \texttt{runs/plate\_eval\_test/}.
+Adicionalmente, el \textit{script} \texttt{main.py} extrae las
+métricas clave en sendos \texttt{metrics\_summary.json} para facilitar
+su procesamiento posterior por
+\texttt{plate-detection/build\_thesis\_output.py}.
+
+La partición \texttt{valid} cumple un rol dual: durante el
+entrenamiento sirve como conjunto de validación para el
+\textit{early stopping}; al final del entrenamiento se vuelve a
+evaluar con el mejor \texttt{best.pt}. La partición \texttt{test}
+queda \emph{intocada} hasta la evaluación final y constituye la
+medida no sesgada del desempeño en producción.
+
+\subsection{Entorno de ejecución}
+\label{sub:exp_det_entorno}
+
+El entrenamiento se ejecutó sobre una estación de trabajo con GPU
+NVIDIA RTX~4060~Ti (16\,GB de VRAM), Windows~11 Pro, Python~3.11 y
+los paquetes listados en la tabla~\ref{tab:soft_det_exp}. El listado
+completo de dependencias se encuentra en
+\texttt{requirements.txt} en la raíz del repositorio.
+
+\begin{table}[H]
+\centering
+\caption{Versiones de software utilizadas para el entrenamiento del
+detector.}
+\label{tab:soft_det_exp}
+\begin{tabular}{ll}
+\hline
+\textbf{Componente} & \textbf{Versión} \\
+\hline
+Sistema operativo & Windows 11 Pro \\
+GPU & NVIDIA RTX 4060 Ti (16 GB) \\
+CUDA & 12.1 \\
+Python & 3.11 \\
+PyTorch & 2.1.2 \\
+Ultralytics & 8.1.3 \\
+OpenCV (\texttt{opencv-python}) & 4.9.0.80 \\
+NumPy & 1.26.4 \\
+PyYAML & 6.0.1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibilidad}
+\label{sub:exp_det_repro}
+
+Desde la raíz del repositorio, el experimento completo se reproduce
+con un único comando:
+
+\begin{verbatim}
+.\venv\Scripts\python plate-detection\main.py
+\end{verbatim}
+
+El \textit{script} descarga automáticamente los pesos
+\texttt{yolov8m.pt} si no están presentes, ejecuta el bucle de
+entrenamiento durante hasta 100 épocas (o hasta que dispare el
+\textit{early stopping}), evalúa el mejor modelo sobre \texttt{valid}
+y \texttt{test}, y serializa los resúmenes de métricas en
+\texttt{runs/plate\_eval\_val/metrics\_summary.json} y
+\texttt{runs/plate\_eval\_test/metrics\_summary.json}. Si el proceso
+se interrumpe en cualquier punto, una segunda invocación del mismo
+comando reanuda desde el último \texttt{last.pt} sin pérdida de
+estado.
+
+Los resultados cuantitativos que produce este experimento se
+discuten en la sección~\ref{sec:resultados}, alimentando las
+figuras y tablas generadas en
+\texttt{output/objetivo\_1\_secciones.tex}.

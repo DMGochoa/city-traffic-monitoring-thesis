@@ -1,0 +1,32 @@
+place: "Pereira, Risaralda, Colombia"
+cache_dir: data/graph_cache
+output_dir: data/sim_pereira
+
+num_cameras: 500
+min_cars: 2000
+max_cars: 3000
+target_samples: 1_000_000_000
+dt_seconds: 1.0
+start_time: "2026-05-07T08:00:00"
+seed: 42
+buffer_size: 50000
+
+# Resiliencia: cada cuántos eventos emitidos se hace flush + checkpoint.
+# Tras un corte de luz, --resume retoma desde el último checkpoint.
+checkpoint_every: 250000
+
+distributions:
+  vehicle_types:
+    car: 0.78
+    motorcycle: 0.18
+    truck: 0.04
+  vehicle_colors:
+    white: 0.30
+    gray: 0.20
+    black: 0.15
+    red: 0.10
+    blue: 0.10
+    silver: 0.08
+    other: 0.07
+  speed_kmh_range: [25.0, 60.0]
+  complete_prob_beta: [8.0, 2.0]

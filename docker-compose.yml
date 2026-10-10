@@ -1,0 +1,141 @@
+networks:
+  tesis-net:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tesis-postgres
+    restart: unless-stopped
+    # Mismos credenciales que analytics/config/default.yaml (postgresql://tesis:tesis@localhost:5432/tesis)
+    environment:
+      POSTGRES_USER: tesis
+      POSTGRES_PASSWORD: tesis
+      POSTGRES_DB: tesis
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    # /dev/shm default (64 MB) es pequeno para workers paralelos; subimos.
+    shm_size: 1gb
+    # Tuning para Mac mini M4 24 GB: bulk load rapido + queries OLAP.
+    # synchronous_commit=off acelera el COPY a costa de perder unos segundos en caso de crash (aceptable para benchmark).
+    command:
+      - postgres
+      - -c
+      - shared_buffers=4GB
+      - -c
+      - work_mem=256MB
+      - -c
+      - maintenance_work_mem=2GB
+      - -c
+      - effective_cache_size=12GB
+      - -c
+      - max_parallel_workers=8
+      - -c
+      - max_parallel_workers_per_gather=4
+      - -c
+      - max_wal_size=8GB
+      - -c
+      - checkpoint_timeout=30min
+      - -c
+      - synchronous_commit=off
+      - -c
+      - wal_compression=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tesis -d tesis"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [tesis-net]
+
+  # ---- Cluster Spark standalone (4 workers x 5 cores x 14 GB) ----
+  spark-master:
+    image: spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: tesis-spark-master
+    hostname: spark-master
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    networks: [tesis-net]
+
+  spark-worker-1:
+    image: spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: tesis-spark-worker-1
+    hostname: spark-worker-1
+    depends_on: [spark-master]
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 4 --memory 12g --webui-port 8081
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./data/sim_pereira:/opt/tesis/data/sim_pereira:ro
+    networks: [tesis-net]
+
+  spark-worker-2:
+    image: spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: tesis-spark-worker-2
+    hostname: spark-worker-2
+    depends_on: [spark-master]
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 4 --memory 12g --webui-port 8081
+    ports:
+      - "8082:8081"
+    volumes:
+      - ./data/sim_pereira:/opt/tesis/data/sim_pereira:ro
+    networks: [tesis-net]
+
+  spark-worker-3:
+    image: spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: tesis-spark-worker-3
+    hostname: spark-worker-3
+    depends_on: [spark-master]
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 4 --memory 12g --webui-port 8081
+    ports:
+      - "8083:8081"
+    volumes:
+      - ./data/sim_pereira:/opt/tesis/data/sim_pereira:ro
+    networks: [tesis-net]
+
+  spark-worker-4:
+    image: spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: tesis-spark-worker-4
+    hostname: spark-worker-4
+    depends_on: [spark-master]
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 4 --memory 12g --webui-port 8081
+    ports:
+      - "8084:8081"
+    volumes:
+      - ./data/sim_pereira:/opt/tesis/data/sim_pereira:ro
+    networks: [tesis-net]
+
+  # Driver del bench. Monta el repo completo (codigo + config + data + results).
+  spark-client:
+    image: spark:3.5.8-scala2.12-java17-python3-ubuntu
+    container_name: tesis-spark-client
+    hostname: spark-client
+    user: root
+    depends_on:
+      - spark-master
+      - postgres
+    # pyspark de la imagen no esta en PYTHONPATH por defecto; pip install matchea version cluster.
+    environment:
+      SPARK_HOME: /opt/spark
+    command: >
+      bash -c "pip install --no-cache-dir pyspark==3.5.8 pyyaml psycopg2-binary numpy pandas && sleep infinity"
+    volumes:
+      - ./:/opt/tesis:rw
+    working_dir: /opt/tesis
+    networks: [tesis-net]
+
+volumes:
+  pg_data:

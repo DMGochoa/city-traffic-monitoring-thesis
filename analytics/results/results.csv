@@ -1,0 +1,278 @@
+engine,scale,workload,repeat,elapsed_s,rowcount,ts_run,preview,error
+spark,s100K,w1,0,3.4384,500,2026-05-31T04:10:13+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 723}, {'camera_id': 1, 'hour': 8, 'count': 710}, {'camera_id': 2, 'hour': 8, 'count': 583}, {'camera_id': 3, 'hour': 8, 'count': 612}, {'camera_id': 4, 'hour': 8,",
+spark,s100K,w1,1,2.9135,500,2026-05-31T04:10:16+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 723}, {'camera_id': 1, 'hour': 8, 'count': 710}, {'camera_id': 2, 'hour': 8, 'count': 583}, {'camera_id': 3, 'hour': 8, 'count': 612}, {'camera_id': 4, 'hour': 8,",
+spark,s100K,w1,2,2.9444,500,2026-05-31T04:10:19+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 723}, {'camera_id': 1, 'hour': 8, 'count': 710}, {'camera_id': 2, 'hour': 8, 'count': 583}, {'camera_id': 3, 'hour': 8, 'count': 612}, {'camera_id': 4, 'hour': 8,",
+spark,s100K,w2,0,2.6662,21,2026-05-31T04:10:25+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 11295}, {'vehicle_type': 'car', 'bucket': 7, 'count': 12384}, {'vehicle_type': 'car', 'bucket': 8, 'count': 14217}, {'vehicle_type': 'car', 'bucket': 9, ",
+spark,s100K,w2,1,2.6586,21,2026-05-31T04:10:27+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 11295}, {'vehicle_type': 'car', 'bucket': 7, 'count': 12384}, {'vehicle_type': 'car', 'bucket': 8, 'count': 14217}, {'vehicle_type': 'car', 'bucket': 9, ",
+spark,s100K,w2,2,2.6076,21,2026-05-31T04:10:30+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 11295}, {'vehicle_type': 'car', 'bucket': 7, 'count': 12384}, {'vehicle_type': 'car', 'bucket': 8, 'count': 14217}, {'vehicle_type': 'car', 'bucket': 9, ",
+spark,s100K,w3,0,5.1390,95,2026-05-31T04:10:40+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s100K,w3,1,5.2004,95,2026-05-31T04:10:46+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s100K,w3,2,5.9599,95,2026-05-31T04:10:52+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s100K,w4,0,2.7354,1000,2026-05-31T04:10:57+00:00,"[{'plate': 'EEJ235', 'camera_id': 10, 'next_cam': 12, 'gap_s': 0.0}, {'plate': 'NUN127', 'camera_id': 256, 'next_cam': 259, 'gap_s': 0.0}, {'plate': 'EEJ235', 'camera_id': 53, 'next_cam': 54, 'gap_s':",
+spark,s100K,w4,1,2.6903,1000,2026-05-31T04:11:00+00:00,"[{'plate': 'EEJ235', 'camera_id': 10, 'next_cam': 12, 'gap_s': 0.0}, {'plate': 'NUN127', 'camera_id': 256, 'next_cam': 259, 'gap_s': 0.0}, {'plate': 'EEJ235', 'camera_id': 53, 'next_cam': 54, 'gap_s':",
+spark,s100K,w4,2,2.6073,1000,2026-05-31T04:11:03+00:00,"[{'plate': 'EEJ235', 'camera_id': 10, 'next_cam': 12, 'gap_s': 0.0}, {'plate': 'NUN127', 'camera_id': 256, 'next_cam': 259, 'gap_s': 0.0}, {'plate': 'EEJ235', 'camera_id': 53, 'next_cam': 54, 'gap_s':",
+spark,s100K,w5,0,5.6793,100,2026-05-31T04:11:15+00:00,"[{'items': [0], 'freq': 723}, {'items': [1], 'freq': 710}, {'items': [1, 0], 'freq': 704}, {'items': [3], 'freq': 612}, {'items': [2], 'freq': 583}]",
+spark,s100K,w5,1,5.6679,100,2026-05-31T04:11:21+00:00,"[{'items': [0], 'freq': 723}, {'items': [1], 'freq': 710}, {'items': [1, 0], 'freq': 704}, {'items': [3], 'freq': 612}, {'items': [2], 'freq': 583}]",
+spark,s100K,w5,2,5.8663,100,2026-05-31T04:11:27+00:00,"[{'items': [0], 'freq': 723}, {'items': [1], 'freq': 710}, {'items': [1, 0], 'freq': 704}, {'items': [3], 'freq': 612}, {'items': [2], 'freq': 583}]",
+spark,s500K,w1,0,2.8554,1000,2026-05-31T04:11:34+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 1907}, {'camera_id': 0, 'hour': 9, 'count': 907}, {'camera_id': 1, 'hour': 8, 'count': 1868}, {'camera_id': 1, 'hour': 9, 'count': 896}, {'camera_id': 2, 'hour': ",
+spark,s500K,w1,1,2.7583,1000,2026-05-31T04:11:36+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 1907}, {'camera_id': 0, 'hour': 9, 'count': 907}, {'camera_id': 1, 'hour': 8, 'count': 1868}, {'camera_id': 1, 'hour': 9, 'count': 896}, {'camera_id': 2, 'hour': ",
+spark,s500K,w1,2,2.8175,1000,2026-05-31T04:11:39+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 1907}, {'camera_id': 0, 'hour': 9, 'count': 907}, {'camera_id': 1, 'hour': 8, 'count': 1868}, {'camera_id': 1, 'hour': 9, 'count': 896}, {'camera_id': 2, 'hour': ",
+spark,s500K,w2,0,2.5173,21,2026-05-31T04:11:44+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 54056}, {'vehicle_type': 'car', 'bucket': 7, 'count': 54465}, {'vehicle_type': 'car', 'bucket': 8, 'count': 59774}, {'vehicle_type': 'car', 'bucket': 9, ",
+spark,s500K,w2,1,2.5838,21,2026-05-31T04:11:47+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 54056}, {'vehicle_type': 'car', 'bucket': 7, 'count': 54465}, {'vehicle_type': 'car', 'bucket': 8, 'count': 59774}, {'vehicle_type': 'car', 'bucket': 9, ",
+spark,s500K,w2,2,2.5423,21,2026-05-31T04:11:49+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 54056}, {'vehicle_type': 'car', 'bucket': 7, 'count': 54465}, {'vehicle_type': 'car', 'bucket': 8, 'count': 59774}, {'vehicle_type': 'car', 'bucket': 9, ",
+spark,s500K,w3,0,4.8367,121,2026-05-31T04:11:59+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s500K,w3,1,4.8546,121,2026-05-31T04:12:04+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s500K,w3,2,5.0192,121,2026-05-31T04:12:09+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s500K,w4,0,33.3514,1000,2026-05-31T04:12:52+00:00,"[{'plate': 'HAB35Q', 'camera_id': 72, 'next_cam': 170, 'gap_s': 0.0}, {'plate': 'DLZ617', 'camera_id': 343, 'next_cam': 346, 'gap_s': 0.0}, {'plate': 'HIX786', 'camera_id': 256, 'next_cam': 259, 'gap_",
+spark,s500K,w4,1,4.6444,1000,2026-05-31T04:12:56+00:00,"[{'plate': 'HRE830', 'camera_id': 163, 'next_cam': 169, 'gap_s': 0.0}, {'plate': 'DLZ617', 'camera_id': 343, 'next_cam': 346, 'gap_s': 0.0}, {'plate': 'HAB35Q', 'camera_id': 72, 'next_cam': 170, 'gap_",
+spark,s500K,w4,2,6.4341,1000,2026-05-31T04:13:03+00:00,"[{'plate': 'HRE830', 'camera_id': 163, 'next_cam': 169, 'gap_s': 0.0}, {'plate': 'DLZ617', 'camera_id': 343, 'next_cam': 346, 'gap_s': 0.0}, {'plate': 'HBZ249', 'camera_id': 170, 'next_cam': 72, 'gap_",
+spark,s500K,w5,0,7.9805,100,2026-05-31T04:13:21+00:00,"[{'items': [0], 'freq': 2814}, {'items': [1], 'freq': 2764}, {'items': [1, 0], 'freq': 2749}, {'items': [3], 'freq': 2381}, {'items': [2], 'freq': 2348}]",
+spark,s500K,w5,1,8.5705,100,2026-05-31T04:13:30+00:00,"[{'items': [0], 'freq': 2814}, {'items': [1], 'freq': 2764}, {'items': [1, 0], 'freq': 2749}, {'items': [3], 'freq': 2381}, {'items': [2], 'freq': 2348}]",
+spark,s500K,w5,2,9.6048,100,2026-05-31T04:13:40+00:00,"[{'items': [0], 'freq': 2814}, {'items': [1], 'freq': 2764}, {'items': [1, 0], 'freq': 2749}, {'items': [3], 'freq': 2381}, {'items': [2], 'freq': 2348}]",
+spark,s1M,w1,0,3.5827,1500,2026-05-31T04:13:46+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 1907}, {'camera_id': 0, 'hour': 9, 'count': 1845}, {'camera_id': 0, 'hour': 10, 'count': 1854}, {'camera_id': 1, 'hour': 8, 'count': 1868}, {'camera_id': 1, 'hour",
+spark,s1M,w1,1,2.9939,1500,2026-05-31T04:13:49+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 1907}, {'camera_id': 0, 'hour': 9, 'count': 1845}, {'camera_id': 0, 'hour': 10, 'count': 1854}, {'camera_id': 1, 'hour': 8, 'count': 1868}, {'camera_id': 1, 'hour",
+spark,s1M,w1,2,2.9012,1500,2026-05-31T04:13:52+00:00,"[{'camera_id': 0, 'hour': 8, 'count': 1907}, {'camera_id': 0, 'hour': 9, 'count': 1845}, {'camera_id': 0, 'hour': 10, 'count': 1854}, {'camera_id': 1, 'hour': 8, 'count': 1868}, {'camera_id': 1, 'hour",
+spark,s1M,w2,0,2.5373,21,2026-05-31T04:13:58+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 112057}, {'vehicle_type': 'car', 'bucket': 7, 'count': 111548}, {'vehicle_type': 'car', 'bucket': 8, 'count': 118155}, {'vehicle_type': 'car', 'bucket': ",
+spark,s1M,w2,1,2.6141,21,2026-05-31T04:14:00+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 112057}, {'vehicle_type': 'car', 'bucket': 7, 'count': 111548}, {'vehicle_type': 'car', 'bucket': 8, 'count': 118155}, {'vehicle_type': 'car', 'bucket': ",
+spark,s1M,w2,2,2.5913,21,2026-05-31T04:14:03+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 112057}, {'vehicle_type': 'car', 'bucket': 7, 'count': 111548}, {'vehicle_type': 'car', 'bucket': 8, 'count': 118155}, {'vehicle_type': 'car', 'bucket': ",
+spark,s1M,w3,0,4.7938,121,2026-05-31T04:14:12+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s1M,w3,1,6.1258,121,2026-05-31T04:14:19+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s1M,w3,2,5.3035,121,2026-05-31T04:14:24+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s1M,w4,0,2.9621,1000,2026-05-31T04:14:30+00:00,"[{'plate': 'HHX31P', 'camera_id': 273, 'next_cam': 488, 'gap_s': 0.0}, {'plate': 'ETD021', 'camera_id': 163, 'next_cam': 169, 'gap_s': 0.0}, {'plate': 'GCT843', 'camera_id': 89, 'next_cam': 95, 'gap_s",
+spark,s1M,w4,1,3.0337,1000,2026-05-31T04:14:33+00:00,"[{'plate': 'HSD423', 'camera_id': 452, 'next_cam': 487, 'gap_s': 0.0}, {'plate': 'ETD021', 'camera_id': 163, 'next_cam': 169, 'gap_s': 0.0}, {'plate': 'GWO026', 'camera_id': 163, 'next_cam': 169, 'gap",
+spark,s1M,w4,2,2.9848,1000,2026-05-31T04:14:36+00:00,"[{'plate': 'GYA921', 'camera_id': 135, 'next_cam': 136, 'gap_s': 0.0}, {'plate': 'ETD021', 'camera_id': 163, 'next_cam': 169, 'gap_s': 0.0}, {'plate': 'GWO026', 'camera_id': 163, 'next_cam': 169, 'gap",
+spark,s1M,w5,0,13.4377,100,2026-05-31T04:15:04+00:00,"[{'items': [0], 'freq': 5605}, {'items': [1], 'freq': 5519}, {'items': [1, 0], 'freq': 5490}, {'items': [3], 'freq': 4668}, {'items': [2], 'freq': 4627}]",
+spark,s1M,w5,1,14.6283,100,2026-05-31T04:15:19+00:00,"[{'items': [0], 'freq': 5605}, {'items': [1], 'freq': 5519}, {'items': [1, 0], 'freq': 5490}, {'items': [3], 'freq': 4668}, {'items': [2], 'freq': 4627}]",
+spark,s1M,w5,2,14.2164,100,2026-05-31T04:15:33+00:00,"[{'items': [0], 'freq': 5605}, {'items': [1], 'freq': 5519}, {'items': [1, 0], 'freq': 5490}, {'items': [3], 'freq': 4668}, {'items': [2], 'freq': 4627}]",
+spark,s10M,w1,0,5.5389,12000,2026-05-31T04:15:44+00:00,"[{'camera_id': 0, 'hour': 0, 'count': 1803}, {'camera_id': 0, 'hour': 1, 'count': 1699}, {'camera_id': 0, 'hour': 2, 'count': 1763}, {'camera_id': 0, 'hour': 3, 'count': 1838}, {'camera_id': 0, 'hour'",
+spark,s10M,w1,1,5.5194,12000,2026-05-31T04:15:50+00:00,"[{'camera_id': 0, 'hour': 0, 'count': 1803}, {'camera_id': 0, 'hour': 1, 'count': 1699}, {'camera_id': 0, 'hour': 2, 'count': 1763}, {'camera_id': 0, 'hour': 3, 'count': 1838}, {'camera_id': 0, 'hour'",
+spark,s10M,w1,2,5.2825,12000,2026-05-31T04:15:55+00:00,"[{'camera_id': 0, 'hour': 0, 'count': 1803}, {'camera_id': 0, 'hour': 1, 'count': 1699}, {'camera_id': 0, 'hour': 2, 'count': 1763}, {'camera_id': 0, 'hour': 3, 'count': 1838}, {'camera_id': 0, 'hour'",
+spark,s10M,w2,0,3.0107,21,2026-05-31T04:16:01+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 1121408}, {'vehicle_type': 'car', 'bucket': 7, 'count': 1114841}, {'vehicle_type': 'car', 'bucket': 8, 'count': 1120542}, {'vehicle_type': 'car', 'bucket",
+spark,s10M,w2,1,3.0603,21,2026-05-31T04:16:04+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 1121408}, {'vehicle_type': 'car', 'bucket': 7, 'count': 1114841}, {'vehicle_type': 'car', 'bucket': 8, 'count': 1120542}, {'vehicle_type': 'car', 'bucket",
+spark,s10M,w2,2,3.0887,21,2026-05-31T04:16:08+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 1121408}, {'vehicle_type': 'car', 'bucket': 7, 'count': 1114841}, {'vehicle_type': 'car', 'bucket': 8, 'count': 1120542}, {'vehicle_type': 'car', 'bucket",
+spark,s10M,w3,0,6.1895,121,2026-05-31T04:16:19+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s10M,w3,1,5.1213,121,2026-05-31T04:16:24+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s10M,w3,2,4.8142,121,2026-05-31T04:16:29+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s10M,w4,0,6.8140,1000,2026-05-31T04:16:44+00:00,"[{'plate': 'BEI391', 'camera_id': 234, 'next_cam': 238, 'gap_s': 0.0}, {'plate': 'AZC528', 'camera_id': 170, 'next_cam': 72, 'gap_s': 0.0}, {'plate': 'AYB92J', 'camera_id': 369, 'next_cam': 373, 'gap_",
+spark,s10M,w4,1,7.1699,1000,2026-05-31T04:16:51+00:00,"[{'plate': 'BEI391', 'camera_id': 234, 'next_cam': 238, 'gap_s': 0.0}, {'plate': 'AZC528', 'camera_id': 170, 'next_cam': 72, 'gap_s': 0.0}, {'plate': 'AYB92J', 'camera_id': 369, 'next_cam': 373, 'gap_",
+spark,s10M,w4,2,7.9174,1000,2026-05-31T04:16:59+00:00,"[{'plate': 'BCF519', 'camera_id': 369, 'next_cam': 373, 'gap_s': 0.0}, {'plate': 'AZC528', 'camera_id': 170, 'next_cam': 72, 'gap_s': 0.0}, {'plate': 'AYB92J', 'camera_id': 369, 'next_cam': 373, 'gap_",
+spark,s10M,w5,0,361.7987,100,2026-05-31T04:29:06+00:00,"[{'items': [0], 'freq': 53887}, {'items': [1], 'freq': 53126}, {'items': [1, 0], 'freq': 52849}, {'items': [3], 'freq': 45647}, {'items': [2], 'freq': 45497}]",
+spark,s10M,w5,1,356.8404,100,2026-05-31T04:35:03+00:00,"[{'items': [0], 'freq': 53887}, {'items': [1], 'freq': 53126}, {'items': [1, 0], 'freq': 52849}, {'items': [3], 'freq': 45647}, {'items': [2], 'freq': 45497}]",
+spark,s10M,w5,2,353.4754,100,2026-05-31T04:40:56+00:00,"[{'items': [0], 'freq': 53887}, {'items': [1], 'freq': 53126}, {'items': [1, 0], 'freq': 52849}, {'items': [3], 'freq': 45647}, {'items': [2], 'freq': 45497}]",
+spark,s50M,w1,0,14.7258,12000,2026-05-31T04:41:24+00:00,"[{'camera_id': 0, 'hour': 0, 'count': 10839}, {'camera_id': 0, 'hour': 1, 'count': 10557}, {'camera_id': 0, 'hour': 2, 'count': 10741}, {'camera_id': 0, 'hour': 3, 'count': 10866}, {'camera_id': 0, 'h",
+spark,s50M,w1,1,14.1268,12000,2026-05-31T04:41:38+00:00,"[{'camera_id': 0, 'hour': 0, 'count': 10839}, {'camera_id': 0, 'hour': 1, 'count': 10557}, {'camera_id': 0, 'hour': 2, 'count': 10741}, {'camera_id': 0, 'hour': 3, 'count': 10866}, {'camera_id': 0, 'h",
+spark,s50M,w1,2,14.1615,12000,2026-05-31T04:41:52+00:00,"[{'camera_id': 0, 'hour': 0, 'count': 10839}, {'camera_id': 0, 'hour': 1, 'count': 10557}, {'camera_id': 0, 'hour': 2, 'count': 10741}, {'camera_id': 0, 'hour': 3, 'count': 10866}, {'camera_id': 0, 'h",
+spark,s50M,w2,0,4.6323,21,2026-05-31T04:42:02+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 5590917}, {'vehicle_type': 'car', 'bucket': 7, 'count': 5580809}, {'vehicle_type': 'car', 'bucket': 8, 'count': 5576487}, {'vehicle_type': 'car', 'bucket",
+spark,s50M,w2,1,4.6844,21,2026-05-31T04:42:06+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 5590917}, {'vehicle_type': 'car', 'bucket': 7, 'count': 5580809}, {'vehicle_type': 'car', 'bucket': 8, 'count': 5576487}, {'vehicle_type': 'car', 'bucket",
+spark,s50M,w2,2,4.6858,21,2026-05-31T04:42:11+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'count': 5590917}, {'vehicle_type': 'car', 'bucket': 7, 'count': 5580809}, {'vehicle_type': 'car', 'bucket': 8, 'count': 5576487}, {'vehicle_type': 'car', 'bucket",
+spark,s50M,w3,0,4.8783,121,2026-05-31T04:42:21+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s50M,w3,1,5.3266,121,2026-05-31T04:42:26+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s50M,w3,2,6.0334,121,2026-05-31T04:42:32+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 3, 4, 43), 'camera_id': 377, 'node_id': Decimal('892246960'), 'edge_id': '892283341-892246960', 'speed_kmh': 40.87004470825195, 'heading_deg': 305.94699096",
+spark,s50M,w4,0,73.3879,1000,2026-05-31T04:44:08+00:00,"[{'plate': 'AFV167', 'camera_id': 257, 'next_cam': 258, 'gap_s': 0.0}, {'plate': 'AFP906', 'camera_id': 470, 'next_cam': 474, 'gap_s': 0.0}, {'plate': 'ASX853', 'camera_id': 163, 'next_cam': 169, 'gap",
+spark,s50M,w4,1,20.6684,1000,2026-05-31T04:44:29+00:00,"[{'plate': 'AET813', 'camera_id': 261, 'next_cam': 270, 'gap_s': 0.0}, {'plate': 'AFP906', 'camera_id': 470, 'next_cam': 474, 'gap_s': 0.0}, {'plate': 'ASX853', 'camera_id': 163, 'next_cam': 169, 'gap",
+spark,s50M,w4,2,73.5500,1000,2026-05-31T04:45:42+00:00,"[{'plate': 'AET813', 'camera_id': 261, 'next_cam': 270, 'gap_s': 0.0}, {'plate': 'AFP906', 'camera_id': 470, 'next_cam': 474, 'gap_s': 0.0}, {'plate': 'ASX853', 'camera_id': 163, 'next_cam': 169, 'gap",
+spark,s50M,w5,0,8556.6643,100,2026-05-31T09:30:11+00:00,"[{'items': [0], 'freq': 265181}, {'items': [1], 'freq': 261296}, {'items': [1, 0], 'freq': 259906}, {'items': [3], 'freq': 226629}, {'items': [2], 'freq': 225925}]",
+spark,s50M,w5,1,8522.3984,100,2026-05-31T11:52:13+00:00,"[{'items': [0], 'freq': 265181}, {'items': [1], 'freq': 261296}, {'items': [1, 0], 'freq': 259906}, {'items': [3], 'freq': 226629}, {'items': [2], 'freq': 225925}]",
+spark,s50M,w5,2,,,2026-05-31T11:54:45+00:00,,"Py4JJavaError: An error occurred while calling o5485.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 19 in stage 699.0 failed 1 times, most recent failure: Lost task 19.0 in stage 699.0 (TID 44012) (diego.troodon-glyptodon.ts.net. executor driver): java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.IdentityHashMap.resize(IdentityHashMap.java:476)
+	at java.base/java.util.IdentityHashMap.put(IdentityHashMap.java:445)
+	at org.apache.spark.util.SizeEstimator$SearchState.enqueue(SizeEstimator.scala:175)
+	at org.apache.spark.util.SizeEstimator$.$anonfun$visitSingleObject$1(SizeEstimator.scala:226)
+	at org.apache.spark.util.SizeEstimator$.$anonfun$visitSingleObject$1$adapted(SizeEstimator.scala:225)
+	at org.apache.spark.util.SizeEstimator$$$Lambda$1758/0x00000267a2b0eda0.apply(Unknown Source)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.util.SizeEstimator$.visitSingleObject(SizeEstimator.scala:225)
+	at org.apache.spark.util.SizeEstimator$.estimate(SizeEstimator.scala:202)
+	at org.apache.spark.util.SizeEstimator$.estimate(SizeEstimator.scala:69)
+	at org.apache.spark.util.collection.SizeTracker.takeSample(SizeTracker.scala:78)
+	at org.apache.spark.util.collection.SizeTracker.afterUpdate(SizeTracker.scala:70)
+	at org.apache.spark.util.collection.SizeTracker.afterUpdate$(SizeTracker.scala:67)
+	at org.apache.spark.util.collection.SizeTrackingAppendOnlyMap.changeValue(SizeTrackingAppendOnlyMap.scala:33)
+	at org.apache.spark.util.collection.ExternalSorter.insertAll(ExternalSorter.scala:208)
+	at org.apache.spark.shuffle.sort.SortShuffleWriter.write(SortShuffleWriter.scala:78)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:873)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$2174/0x00000267a2c29ad0.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:876)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3122)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3122)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3114)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3114)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1303)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1303)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3397)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3328)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3317)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1017)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2591)
+	at org.apache.spark.rdd.RDD.$anonfun$reduce$1(RDD.scala:1148)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.reduce(RDD.scala:1130)
+	at org.apache.spark.rdd.RDD.$anonfun$takeOrdered$1(RDD.scala:1576)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.takeOrdered(RDD.scala:1563)
+	at org.apache.spark.sql.execution.TakeOrderedAndProjectExec.$anonfun$executeCollect$1(limit.scala:327)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:260)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:257)
+	at org.apache.spark.sql.execution.TakeOrderedAndProjectExec.executeCollect(limit.scala:321)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2085)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2265)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2263)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2263)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2081)
+	at jdk.internal.reflect.GeneratedMethodAccessor103.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.IdentityHashMap.resize(IdentityHashMap.java:476)
+	at java.base/java.util.IdentityHashMap.put(IdentityHashMap.java:445)
+	at org.apache.spark.util.SizeEstimator$SearchState.enqueue(SizeEstimator.scala:175)
+	at org.apache.spark.util.SizeEstimator$.$anonfun$visitSingleObject$1(SizeEstimator.scala:226)
+	at org.apache.spark.util.SizeEstimator$.$anonfun$visitSingleObject$1$adapted(SizeEstimator.scala:225)
+	at org.apache.spark.util.SizeEstimator$$$Lambda$1758/0x00000267a2b0eda0.apply(Unknown Source)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.util.SizeEstimator$.visitSingleObject(SizeEstimator.scala:225)
+	at org.apache.spark.util.SizeEstimator$.estimate(SizeEstimator.scala:202)
+	at org.apache.spark.util.SizeEstimator$.estimate(SizeEstimator.scala:69)
+	at org.apache.spark.util.collection.SizeTracker.takeSample(SizeTracker.scala:78)
+	at org.apache.spark.util.collection.SizeTracker.afterUpdate(SizeTracker.scala:70)
+	at org.apache.spark.util.collection.SizeTracker.afterUpdate$(SizeTracker.scala:67)
+	at org.apache.spark.util.collection.SizeTrackingAppendOnlyMap.changeValue(SizeTrackingAppendOnlyMap.scala:33)
+	at org.apache.spark.util.collection.ExternalSorter.insertAll(ExternalSorter.scala:208)
+	at org.apache.spark.shuffle.sort.SortShuffleWriter.write(SortShuffleWriter.scala:78)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:57)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:180)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:873)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$2174/0x00000267a2c29ad0.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:876)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+"
+postgres,s100K,w1,0,0.0548,500,2026-05-31T11:54:49+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 723}, {'camera_id': 1, 'hour': 8, 'n': 710}, {'camera_id': 2, 'hour': 8, 'n': 583}, {'camera_id': 3, 'hour': 8, 'n': 612}, {'camera_id': 4, 'hour': 8, 'n': 554}]",
+postgres,s100K,w1,1,0.0580,500,2026-05-31T11:54:49+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 723}, {'camera_id': 1, 'hour': 8, 'n': 710}, {'camera_id': 2, 'hour': 8, 'n': 583}, {'camera_id': 3, 'hour': 8, 'n': 612}, {'camera_id': 4, 'hour': 8, 'n': 554}]",
+postgres,s100K,w1,2,0.0475,500,2026-05-31T11:54:49+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 723}, {'camera_id': 1, 'hour': 8, 'n': 710}, {'camera_id': 2, 'hour': 8, 'n': 583}, {'camera_id': 3, 'hour': 8, 'n': 612}, {'camera_id': 4, 'hour': 8, 'n': 554}]",
+postgres,s100K,w2,0,0.0376,21,2026-05-31T11:54:49+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 11295}, {'vehicle_type': 'car', 'bucket': 7, 'n': 12384}, {'vehicle_type': 'car', 'bucket': 8, 'n': 14217}, {'vehicle_type': 'car', 'bucket': 9, 'n': 13227},",
+postgres,s100K,w2,1,0.0277,21,2026-05-31T11:54:49+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 11295}, {'vehicle_type': 'car', 'bucket': 7, 'n': 12384}, {'vehicle_type': 'car', 'bucket': 8, 'n': 14217}, {'vehicle_type': 'car', 'bucket': 9, 'n': 13227},",
+postgres,s100K,w2,2,0.0251,21,2026-05-31T11:54:49+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 11295}, {'vehicle_type': 'car', 'bucket': 7, 'n': 12384}, {'vehicle_type': 'car', 'bucket': 8, 'n': 14217}, {'vehicle_type': 'car', 'bucket': 9, 'n': 13227},",
+postgres,s100K,w3,0,0.0011,95,2026-05-31T11:54:49+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s100K,w3,1,0.0012,95,2026-05-31T11:54:49+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s100K,w3,2,0.0011,95,2026-05-31T11:54:49+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s100K,w4,0,0.1671,1000,2026-05-31T11:54:49+00:00,"[{'plate': 'FYG36Y', 'camera_id': 411, 'next_cam': 414, 'gap_s': 0.0}, {'plate': 'JIA67F', 'camera_id': 499, 'next_cam': 460, 'gap_s': 0.0}, {'plate': 'EFS611', 'camera_id': 170, 'next_cam': 72, 'gap_",
+postgres,s100K,w4,1,0.1631,1000,2026-05-31T11:54:49+00:00,"[{'plate': 'FYG36Y', 'camera_id': 411, 'next_cam': 414, 'gap_s': 0.0}, {'plate': 'JIA67F', 'camera_id': 499, 'next_cam': 460, 'gap_s': 0.0}, {'plate': 'EFS611', 'camera_id': 170, 'next_cam': 72, 'gap_",
+postgres,s100K,w4,2,0.1695,1000,2026-05-31T11:54:50+00:00,"[{'plate': 'FYG36Y', 'camera_id': 411, 'next_cam': 414, 'gap_s': 0.0}, {'plate': 'JIA67F', 'camera_id': 499, 'next_cam': 460, 'gap_s': 0.0}, {'plate': 'EFS611', 'camera_id': 170, 'next_cam': 72, 'gap_",
+postgres,s100K,w5,0,1.7290,100,2026-05-31T11:54:53+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 704}, {'c1': 2, 'c2': 3, 'n_placas': 581}, {'c1': 7, 'c2': 8, 'n_placas': 569}, {'c1': 5, 'c2': 6, 'n_placas': 559}, {'c1': 2, 'c2': 4, 'n_placas': 553}]",
+postgres,s100K,w5,1,1.8081,100,2026-05-31T11:54:55+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 704}, {'c1': 2, 'c2': 3, 'n_placas': 581}, {'c1': 7, 'c2': 8, 'n_placas': 569}, {'c1': 5, 'c2': 6, 'n_placas': 559}, {'c1': 2, 'c2': 4, 'n_placas': 553}]",
+postgres,s100K,w5,2,1.8517,100,2026-05-31T11:54:57+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 704}, {'c1': 2, 'c2': 3, 'n_placas': 581}, {'c1': 7, 'c2': 8, 'n_placas': 569}, {'c1': 5, 'c2': 6, 'n_placas': 559}, {'c1': 2, 'c2': 4, 'n_placas': 553}]",
+postgres,s500K,w1,0,0.1722,1000,2026-05-31T11:54:57+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 1907}, {'camera_id': 0, 'hour': 9, 'n': 907}, {'camera_id': 1, 'hour': 8, 'n': 1868}, {'camera_id': 1, 'hour': 9, 'n': 896}, {'camera_id': 2, 'hour': 8, 'n': 1581}]",
+postgres,s500K,w1,1,0.1448,1000,2026-05-31T11:54:57+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 1907}, {'camera_id': 0, 'hour': 9, 'n': 907}, {'camera_id': 1, 'hour': 8, 'n': 1868}, {'camera_id': 1, 'hour': 9, 'n': 896}, {'camera_id': 2, 'hour': 8, 'n': 1581}]",
+postgres,s500K,w1,2,0.1334,1000,2026-05-31T11:54:57+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 1907}, {'camera_id': 0, 'hour': 9, 'n': 907}, {'camera_id': 1, 'hour': 8, 'n': 1868}, {'camera_id': 1, 'hour': 9, 'n': 896}, {'camera_id': 2, 'hour': 8, 'n': 1581}]",
+postgres,s500K,w2,0,0.0950,21,2026-05-31T11:54:58+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 54056}, {'vehicle_type': 'car', 'bucket': 7, 'n': 54465}, {'vehicle_type': 'car', 'bucket': 8, 'n': 59774}, {'vehicle_type': 'car', 'bucket': 9, 'n': 58598},",
+postgres,s500K,w2,1,0.0885,21,2026-05-31T11:54:58+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 54056}, {'vehicle_type': 'car', 'bucket': 7, 'n': 54465}, {'vehicle_type': 'car', 'bucket': 8, 'n': 59774}, {'vehicle_type': 'car', 'bucket': 9, 'n': 58598},",
+postgres,s500K,w2,2,0.0917,21,2026-05-31T11:54:58+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 54056}, {'vehicle_type': 'car', 'bucket': 7, 'n': 54465}, {'vehicle_type': 'car', 'bucket': 8, 'n': 59774}, {'vehicle_type': 'car', 'bucket': 9, 'n': 58598},",
+postgres,s500K,w3,0,0.0011,121,2026-05-31T11:54:58+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s500K,w3,1,0.0012,121,2026-05-31T11:54:58+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s500K,w3,2,0.0010,121,2026-05-31T11:54:58+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s500K,w4,0,0.7446,1000,2026-05-31T11:55:06+00:00,"[{'plate': 'BLQ949', 'camera_id': 136, 'next_cam': 135, 'gap_s': 0.0}, {'plate': 'CJN674', 'camera_id': 397, 'next_cam': 401, 'gap_s': 0.0}, {'plate': 'AYK829', 'camera_id': 135, 'next_cam': 136, 'gap",
+postgres,s500K,w4,1,0.7107,1000,2026-05-31T11:55:07+00:00,"[{'plate': 'BLQ949', 'camera_id': 136, 'next_cam': 135, 'gap_s': 0.0}, {'plate': 'CJN674', 'camera_id': 397, 'next_cam': 401, 'gap_s': 0.0}, {'plate': 'AYK829', 'camera_id': 135, 'next_cam': 136, 'gap",
+postgres,s500K,w4,2,0.7181,1000,2026-05-31T11:55:08+00:00,"[{'plate': 'BLQ949', 'camera_id': 136, 'next_cam': 135, 'gap_s': 0.0}, {'plate': 'CJN674', 'camera_id': 397, 'next_cam': 401, 'gap_s': 0.0}, {'plate': 'AYK829', 'camera_id': 135, 'next_cam': 136, 'gap",
+postgres,s500K,w5,0,9.6908,100,2026-05-31T11:55:28+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 2749}, {'c1': 2, 'c2': 3, 'n_placas': 2345}, {'c1': 2, 'c2': 4, 'n_placas': 2246}, {'c1': 3, 'c2': 4, 'n_placas': 2245}, {'c1': 5, 'c2': 6, 'n_placas': 2190}]",
+postgres,s500K,w5,1,10.2406,100,2026-05-31T11:55:38+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 2749}, {'c1': 2, 'c2': 3, 'n_placas': 2345}, {'c1': 2, 'c2': 4, 'n_placas': 2246}, {'c1': 3, 'c2': 4, 'n_placas': 2245}, {'c1': 5, 'c2': 6, 'n_placas': 2190}]",
+postgres,s500K,w5,2,10.1389,100,2026-05-31T11:55:48+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 2749}, {'c1': 2, 'c2': 3, 'n_placas': 2345}, {'c1': 2, 'c2': 4, 'n_placas': 2246}, {'c1': 3, 'c2': 4, 'n_placas': 2245}, {'c1': 5, 'c2': 6, 'n_placas': 2190}]",
+postgres,s1M,w1,0,0.2198,1500,2026-05-31T11:55:48+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 1907}, {'camera_id': 0, 'hour': 9, 'n': 1845}, {'camera_id': 0, 'hour': 10, 'n': 1854}, {'camera_id': 1, 'hour': 8, 'n': 1868}, {'camera_id': 1, 'hour': 9, 'n': 1821}",
+postgres,s1M,w1,1,0.2211,1500,2026-05-31T11:55:49+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 1907}, {'camera_id': 0, 'hour': 9, 'n': 1845}, {'camera_id': 0, 'hour': 10, 'n': 1854}, {'camera_id': 1, 'hour': 8, 'n': 1868}, {'camera_id': 1, 'hour': 9, 'n': 1821}",
+postgres,s1M,w1,2,0.2231,1500,2026-05-31T11:55:49+00:00,"[{'camera_id': 0, 'hour': 8, 'n': 1907}, {'camera_id': 0, 'hour': 9, 'n': 1845}, {'camera_id': 0, 'hour': 10, 'n': 1854}, {'camera_id': 1, 'hour': 8, 'n': 1868}, {'camera_id': 1, 'hour': 9, 'n': 1821}",
+postgres,s1M,w2,0,0.1526,21,2026-05-31T11:55:49+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 112057}, {'vehicle_type': 'car', 'bucket': 7, 'n': 111548}, {'vehicle_type': 'car', 'bucket': 8, 'n': 118155}, {'vehicle_type': 'car', 'bucket': 9, 'n': 1137",
+postgres,s1M,w2,1,0.1520,21,2026-05-31T11:55:49+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 112057}, {'vehicle_type': 'car', 'bucket': 7, 'n': 111548}, {'vehicle_type': 'car', 'bucket': 8, 'n': 118155}, {'vehicle_type': 'car', 'bucket': 9, 'n': 1137",
+postgres,s1M,w2,2,0.1516,21,2026-05-31T11:55:50+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 112057}, {'vehicle_type': 'car', 'bucket': 7, 'n': 111548}, {'vehicle_type': 'car', 'bucket': 8, 'n': 118155}, {'vehicle_type': 'car', 'bucket': 9, 'n': 1137",
+postgres,s1M,w3,0,0.0008,121,2026-05-31T11:55:50+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s1M,w3,1,0.0008,121,2026-05-31T11:55:50+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s1M,w3,2,0.0007,121,2026-05-31T11:55:50+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s1M,w4,0,1.5593,1000,2026-05-31T11:55:53+00:00,"[{'plate': 'AUO593', 'camera_id': 135, 'next_cam': 136, 'gap_s': 0.0}, {'plate': 'BER742', 'camera_id': 139, 'next_cam': 151, 'gap_s': 0.0}, {'plate': 'ANW658', 'camera_id': 169, 'next_cam': 163, 'gap",
+postgres,s1M,w4,1,1.5566,1000,2026-05-31T11:55:54+00:00,"[{'plate': 'AUO593', 'camera_id': 135, 'next_cam': 136, 'gap_s': 0.0}, {'plate': 'BER742', 'camera_id': 139, 'next_cam': 151, 'gap_s': 0.0}, {'plate': 'ANW658', 'camera_id': 169, 'next_cam': 163, 'gap",
+postgres,s1M,w4,2,1.5562,1000,2026-05-31T11:55:56+00:00,"[{'plate': 'AUO593', 'camera_id': 135, 'next_cam': 136, 'gap_s': 0.0}, {'plate': 'BER742', 'camera_id': 139, 'next_cam': 151, 'gap_s': 0.0}, {'plate': 'ANW658', 'camera_id': 169, 'next_cam': 163, 'gap",
+postgres,s1M,w5,0,21.6699,100,2026-05-31T11:56:41+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 5490}, {'c1': 2, 'c2': 3, 'n_placas': 4621}, {'c1': 2, 'c2': 4, 'n_placas': 4434}, {'c1': 3, 'c2': 4, 'n_placas': 4431}, {'c1': 7, 'c2': 8, 'n_placas': 4261}]",
+postgres,s1M,w5,1,21.8130,100,2026-05-31T11:57:02+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 5490}, {'c1': 2, 'c2': 3, 'n_placas': 4621}, {'c1': 2, 'c2': 4, 'n_placas': 4434}, {'c1': 3, 'c2': 4, 'n_placas': 4431}, {'c1': 7, 'c2': 8, 'n_placas': 4261}]",
+postgres,s1M,w5,2,21.5817,100,2026-05-31T11:57:24+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 5490}, {'c1': 2, 'c2': 3, 'n_placas': 4621}, {'c1': 2, 'c2': 4, 'n_placas': 4434}, {'c1': 3, 'c2': 4, 'n_placas': 4431}, {'c1': 7, 'c2': 8, 'n_placas': 4261}]",
+postgres,s10M,w1,0,0.5940,12000,2026-05-31T11:57:26+00:00,"[{'camera_id': 0, 'hour': 0, 'n': 1803}, {'camera_id': 0, 'hour': 1, 'n': 1699}, {'camera_id': 0, 'hour': 2, 'n': 1763}, {'camera_id': 0, 'hour': 3, 'n': 1838}, {'camera_id': 0, 'hour': 4, 'n': 1846}]",
+postgres,s10M,w1,1,0.6214,12000,2026-05-31T11:57:26+00:00,"[{'camera_id': 0, 'hour': 0, 'n': 1803}, {'camera_id': 0, 'hour': 1, 'n': 1699}, {'camera_id': 0, 'hour': 2, 'n': 1763}, {'camera_id': 0, 'hour': 3, 'n': 1838}, {'camera_id': 0, 'hour': 4, 'n': 1846}]",
+postgres,s10M,w1,2,0.6178,12000,2026-05-31T11:57:27+00:00,"[{'camera_id': 0, 'hour': 0, 'n': 1803}, {'camera_id': 0, 'hour': 1, 'n': 1699}, {'camera_id': 0, 'hour': 2, 'n': 1763}, {'camera_id': 0, 'hour': 3, 'n': 1838}, {'camera_id': 0, 'hour': 4, 'n': 1846}]",
+postgres,s10M,w2,0,0.4200,21,2026-05-31T11:57:28+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 1121408}, {'vehicle_type': 'car', 'bucket': 7, 'n': 1114841}, {'vehicle_type': 'car', 'bucket': 8, 'n': 1120542}, {'vehicle_type': 'car', 'bucket': 9, 'n': 1",
+postgres,s10M,w2,1,0.4325,21,2026-05-31T11:57:28+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 1121408}, {'vehicle_type': 'car', 'bucket': 7, 'n': 1114841}, {'vehicle_type': 'car', 'bucket': 8, 'n': 1120542}, {'vehicle_type': 'car', 'bucket': 9, 'n': 1",
+postgres,s10M,w2,2,0.3934,21,2026-05-31T11:57:29+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 1121408}, {'vehicle_type': 'car', 'bucket': 7, 'n': 1114841}, {'vehicle_type': 'car', 'bucket': 8, 'n': 1120542}, {'vehicle_type': 'car', 'bucket': 9, 'n': 1",
+postgres,s10M,w3,0,0.0009,121,2026-05-31T11:57:29+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s10M,w3,1,0.0009,121,2026-05-31T11:57:29+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s10M,w3,2,0.0008,121,2026-05-31T11:57:29+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s10M,w4,0,20.0817,1000,2026-05-31T11:58:09+00:00,"[{'plate': 'ABW713', 'camera_id': 270, 'next_cam': 261, 'gap_s': 0.0}, {'plate': 'ADC612', 'camera_id': 259, 'next_cam': 256, 'gap_s': 0.0}, {'plate': 'ABG004', 'camera_id': 259, 'next_cam': 256, 'gap",
+postgres,s10M,w4,1,20.0091,1000,2026-05-31T11:58:29+00:00,"[{'plate': 'ABW713', 'camera_id': 270, 'next_cam': 261, 'gap_s': 0.0}, {'plate': 'ADC612', 'camera_id': 259, 'next_cam': 256, 'gap_s': 0.0}, {'plate': 'ABG004', 'camera_id': 259, 'next_cam': 256, 'gap",
+postgres,s10M,w4,2,20.3847,1000,2026-05-31T11:58:49+00:00,"[{'plate': 'ABW713', 'camera_id': 270, 'next_cam': 261, 'gap_s': 0.0}, {'plate': 'ADC612', 'camera_id': 259, 'next_cam': 256, 'gap_s': 0.0}, {'plate': 'ABG004', 'camera_id': 259, 'next_cam': 256, 'gap",
+postgres,s10M,w5,0,332.6377,100,2026-05-31T12:10:00+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 52849}, {'c1': 2, 'c2': 3, 'n_placas': 45431}, {'c1': 2, 'c2': 4, 'n_placas': 43870}, {'c1': 3, 'c2': 4, 'n_placas': 43839}, {'c1': 5, 'c2': 6, 'n_placas': 41939}]",
+postgres,s10M,w5,1,332.5919,100,2026-05-31T12:15:33+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 52849}, {'c1': 2, 'c2': 3, 'n_placas': 45431}, {'c1': 2, 'c2': 4, 'n_placas': 43870}, {'c1': 3, 'c2': 4, 'n_placas': 43839}, {'c1': 5, 'c2': 6, 'n_placas': 41939}]",
+postgres,s10M,w5,2,338.0064,100,2026-05-31T12:21:11+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 52849}, {'c1': 2, 'c2': 3, 'n_placas': 45431}, {'c1': 2, 'c2': 4, 'n_placas': 43870}, {'c1': 3, 'c2': 4, 'n_placas': 43839}, {'c1': 5, 'c2': 6, 'n_placas': 41939}]",
+postgres,s50M,w1,0,20.8834,12000,2026-05-31T12:22:32+00:00,"[{'camera_id': 0, 'hour': 0, 'n': 10839}, {'camera_id': 0, 'hour': 1, 'n': 10557}, {'camera_id': 0, 'hour': 2, 'n': 10741}, {'camera_id': 0, 'hour': 3, 'n': 10866}, {'camera_id': 0, 'hour': 4, 'n': 10",
+postgres,s50M,w1,1,9.8375,12000,2026-05-31T12:22:42+00:00,"[{'camera_id': 0, 'hour': 0, 'n': 10839}, {'camera_id': 0, 'hour': 1, 'n': 10557}, {'camera_id': 0, 'hour': 2, 'n': 10741}, {'camera_id': 0, 'hour': 3, 'n': 10866}, {'camera_id': 0, 'hour': 4, 'n': 10",
+postgres,s50M,w1,2,25.6855,12000,2026-05-31T12:23:08+00:00,"[{'camera_id': 0, 'hour': 0, 'n': 10839}, {'camera_id': 0, 'hour': 1, 'n': 10557}, {'camera_id': 0, 'hour': 2, 'n': 10741}, {'camera_id': 0, 'hour': 3, 'n': 10866}, {'camera_id': 0, 'hour': 4, 'n': 10",
+postgres,s50M,w2,0,1.9272,21,2026-05-31T12:23:12+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 5590917}, {'vehicle_type': 'car', 'bucket': 7, 'n': 5580809}, {'vehicle_type': 'car', 'bucket': 8, 'n': 5576487}, {'vehicle_type': 'car', 'bucket': 9, 'n': 5",
+postgres,s50M,w2,1,1.9495,21,2026-05-31T12:23:14+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 5590917}, {'vehicle_type': 'car', 'bucket': 7, 'n': 5580809}, {'vehicle_type': 'car', 'bucket': 8, 'n': 5576487}, {'vehicle_type': 'car', 'bucket': 9, 'n': 5",
+postgres,s50M,w2,2,1.9876,21,2026-05-31T12:23:16+00:00,"[{'vehicle_type': 'car', 'bucket': 6, 'n': 5590917}, {'vehicle_type': 'car', 'bucket': 7, 'n': 5580809}, {'vehicle_type': 'car', 'bucket': 8, 'n': 5576487}, {'vehicle_type': 'car', 'bucket': 9, 'n': 5",
+postgres,s50M,w3,0,0.0009,121,2026-05-31T12:23:16+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s50M,w3,1,0.0010,121,2026-05-31T12:23:16+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s50M,w3,2,0.0009,121,2026-05-31T12:23:16+00:00,"[{'timestamp': datetime.datetime(2026, 5, 7, 8, 4, 43, tzinfo=datetime.timezone.utc), 'camera_id': 377, 'node_id': 892246960, 'edge_id': '892283341-892246960', 'speed_kmh': 40.870045, 'heading_deg': 3",
+postgres,s50M,w4,0,54.5146,1000,2026-05-31T12:25:04+00:00,"[{'plate': 'AAK84Q', 'camera_id': 270, 'next_cam': 261, 'gap_s': 0.0}, {'plate': 'AAR749', 'camera_id': 326, 'next_cam': 331, 'gap_s': 0.0}, {'plate': 'AAH323', 'camera_id': 488, 'next_cam': 273, 'gap",
+postgres,s50M,w4,1,56.1595,1000,2026-05-31T12:26:01+00:00,"[{'plate': 'AAK84Q', 'camera_id': 270, 'next_cam': 261, 'gap_s': 0.0}, {'plate': 'AAR749', 'camera_id': 331, 'next_cam': 326, 'gap_s': 0.0}, {'plate': 'AAH323', 'camera_id': 488, 'next_cam': 273, 'gap",
+postgres,s50M,w4,2,56.8148,1000,2026-05-31T12:26:57+00:00,"[{'plate': 'AAK84Q', 'camera_id': 261, 'next_cam': 270, 'gap_s': 0.0}, {'plate': 'AAR749', 'camera_id': 326, 'next_cam': 331, 'gap_s': 0.0}, {'plate': 'AAH323', 'camera_id': 488, 'next_cam': 273, 'gap",
+postgres,s50M,w5,0,1272.3835,100,2026-05-31T13:09:34+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 259906}, {'c1': 2, 'c2': 3, 'n_placas': 225653}, {'c1': 2, 'c2': 4, 'n_placas': 217853}, {'c1': 3, 'c2': 4, 'n_placas': 217711}, {'c1': 5, 'c2': 6, 'n_placas': 208593}]",
+postgres,s50M,w5,1,1274.5095,100,2026-05-31T13:30:48+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 259906}, {'c1': 2, 'c2': 3, 'n_placas': 225653}, {'c1': 2, 'c2': 4, 'n_placas': 217853}, {'c1': 3, 'c2': 4, 'n_placas': 217711}, {'c1': 5, 'c2': 6, 'n_placas': 208593}]",
+postgres,s50M,w5,2,1317.3508,100,2026-05-31T13:52:46+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 259906}, {'c1': 2, 'c2': 3, 'n_placas': 225653}, {'c1': 2, 'c2': 4, 'n_placas': 217853}, {'c1': 3, 'c2': 4, 'n_placas': 217711}, {'c1': 5, 'c2': 6, 'n_placas': 208593}]",

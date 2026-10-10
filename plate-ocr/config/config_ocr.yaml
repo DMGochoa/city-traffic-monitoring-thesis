@@ -1,0 +1,34 @@
+video:
+  path: data/raw/carros.mp4
+
+detection:
+  weights: ../runs/plate_train/weights/best.pt
+  confidence: 0.5
+  tracker: bytetrack.yaml
+  device: 0
+  imgsz: 640
+
+crop:
+  padding_ratio: 0.05
+  min_pixels: 800       # ignora detecciones cuyo crop sea < raíz cuadrada de esto² (28×28)
+
+ocr:
+  engines: [tesseract, easyocr, gemma, olmocr]
+  tesseract:
+    psm: 7
+    whitelist: ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+  easyocr:
+    languages: [en]
+    gpu: true
+  # Engines servidos por LM Studio (API compatible OpenAI). Se distinguen por
+  # `lmstudio_model`; el resto de claves controla timeouts y presupuesto.
+  gemma:
+    lmstudio_model: google/gemma-4-e2b
+    timeout_s: 60
+    max_retries: 2
+    max_tokens: 512   # Gemma 4 hace thinking interno (~270 tokens); dar margen
+  olmocr:
+    lmstudio_model: allenai/olmocr-2-7b
+    timeout_s: 60
+    max_retries: 2
+    max_tokens: 256

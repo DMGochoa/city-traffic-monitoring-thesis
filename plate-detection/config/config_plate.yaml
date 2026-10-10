@@ -1,0 +1,7 @@
+path: C:\Users\diego\OneDrive\Documents\Projects\Tesis\plate-detection\datasets
+train: train\images
+val: valid\images
+test: test\images
+
+names:
+  0: plate

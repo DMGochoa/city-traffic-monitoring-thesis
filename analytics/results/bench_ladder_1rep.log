@@ -1,0 +1,89 @@
+===SPARK CLEAN 1rep Mon Jun  8 06:17:46 PM UTC 2026===
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/06/08 18:17:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[bench] engines=['spark'] scales=['s50K', 's100K', 's150K', 's200K', 's500K', 's1M', 's10M', 's15M'] workloads=['w1', 'w2', 'w3', 'w4', 'w5'] repeats=1 warmup=0
+[bench] out=analytics/results/results_ladder.csv
+[bench] Spark: iniciando SparkSession...
+[bench] spark    | s50K | w1 | rep 1/1
+           elapsed=128.835s rows=500
+[bench] spark    | s50K | w2 | rep 1/1
+           elapsed=129.297s rows=21
+[bench] spark    | s50K | w3 | rep 1/1
+           elapsed=262.600s rows=24
+[bench] spark    | s50K | w4 | rep 1/1
+           elapsed=130.739s rows=1000
+[bench] spark    | s50K | w5 | rep 1/1
+           elapsed=261.309s rows=100
+[bench] spark    | s100K | w1 | rep 1/1
+           elapsed=137.580s rows=500
+[bench] spark    | s100K | w2 | rep 1/1
+           elapsed=132.812s rows=21
+[bench] spark    | s100K | w3 | rep 1/1
+           elapsed=261.940s rows=95
+[bench] spark    | s100K | w4 | rep 1/1
+           elapsed=132.336s rows=1000
+[bench] spark    | s100K | w5 | rep 1/1
+           elapsed=258.920s rows=100
+[bench] spark    | s150K | w1 | rep 1/1
+           elapsed=135.449s rows=500
+[bench] spark    | s150K | w2 | rep 1/1
+           elapsed=129.175s rows=21
+[bench] spark    | s150K | w3 | rep 1/1
+           elapsed=237.530s rows=121
+[bench] spark    | s150K | w4 | rep 1/1
+           elapsed=123.431s rows=1000
+[bench] spark    | s150K | w5 | rep 1/1
+           elapsed=243.685s rows=100
+[bench] spark    | s200K | w1 | rep 1/1
+           elapsed=110.915s rows=500
+[bench] spark    | s200K | w2 | rep 1/1
+           elapsed=111.020s rows=21
+[bench] spark    | s200K | w3 | rep 1/1
+           elapsed=239.396s rows=121
+[bench] spark    | s200K | w4 | rep 1/1
+           elapsed=126.607s rows=1000
+[bench] spark    | s200K | w5 | rep 1/1
+           elapsed=241.729s rows=100
+[bench] spark    | s500K | w1 | rep 1/1
+           elapsed=117.839s rows=1000
+[bench] spark    | s500K | w2 | rep 1/1
+           elapsed=123.710s rows=21
+[bench] spark    | s500K | w3 | rep 1/1
+           elapsed=239.124s rows=121
+[bench] spark    | s500K | w4 | rep 1/1
+           elapsed=115.015s rows=1000
+[bench] spark    | s500K | w5 | rep 1/1
+           elapsed=230.768s rows=100
+[bench] spark    | s1M | w1 | rep 1/1
+           elapsed=120.026s rows=1500
+[bench] spark    | s1M | w2 | rep 1/1
+           elapsed=120.458s rows=21
+[bench] spark    | s1M | w3 | rep 1/1
+           elapsed=247.412s rows=121
+[bench] spark    | s1M | w4 | rep 1/1
+           elapsed=119.490s rows=1000
+[bench] spark    | s1M | w5 | rep 1/1
+           elapsed=251.674s rows=100
+[bench] spark    | s10M | w1 | rep 1/1
+           elapsed=124.736s rows=12000
+[bench] spark    | s10M | w2 | rep 1/1
+           elapsed=116.154s rows=21
+[bench] spark    | s10M | w3 | rep 1/1
+           elapsed=245.111s rows=121
+[bench] spark    | s10M | w4 | rep 1/1
+           elapsed=123.589s rows=1000
+[bench] spark    | s10M | w5 | rep 1/1
+           elapsed=683.581s rows=100
+[bench] spark    | s15M | w1 | rep 1/1
+           elapsed=121.206s rows=12000
+[bench] spark    | s15M | w2 | rep 1/1
+           elapsed=107.841s rows=21
+[bench] spark    | s15M | w3 | rep 1/1
+           elapsed=207.597s rows=121
+[bench] spark    | s15M | w4 | rep 1/1
+           elapsed=111.954s rows=1000
+[bench] spark    | s15M | w5 | rep 1/1
+           elapsed=1074.363s rows=100
+[bench] Resultados en analytics/results/results_ladder.csv
+===ALL DONE Mon Jun  8 08:37:24 PM UTC 2026===

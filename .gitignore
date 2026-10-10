@@ -1,0 +1,59 @@
+# ---------- Entorno / herramientas ----------
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.claude/
+.vscode/
+.idea/
+*.lock
+tempCodeRunnerFile.py
+
+# Secretos (usar .env.example como plantilla)
+.env
+!.env.example
+
+# Clon vacío del repo creado aparte (el repo real es esta carpeta)
+city-traffic-monitoring/
+
+# ---------- Binarios pesados ----------
+# Pesos de modelos (>50 MB, se publican como GitHub Release)
+*.pt
+*.pth
+*.onnx
+*.engine
+# Videos y comprimidos
+*.mp4
+*.avi
+*.mov
+*.zip
+*.7z
+*.tar.gz
+
+# ---------- Datos ----------
+# Dataset de placas (Roboflow, ~29 GB): solo se versiona data.yaml y los README
+plate-detection/datasets/*
+!plate-detection/datasets/data.yaml
+!plate-detection/datasets/README.*.txt
+
+# Dataset sintético de la simulación (~11 GB parquet/delta) y cachés
+data/*
+!data/figures/
+cache/
+plate-recognition/sort/data/
+
+# Respaldos y corridas de prueba
+*.bak
+*.log.bak
+
+# ---------- Experimentos antiguos / scratch ----------
+runs-example/
+train1/
+yolov5m-license-plate/
+prueba*.py
+hola
+hola.md
+detections.csv
+test.csv
+test_interpolated.csv

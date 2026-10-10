@@ -1,0 +1,105 @@
+import ast
+import os
+import cv2
+import numpy as np
+import pandas as pd
+
+
+def draw_border(img, top_left, bottom_right, color=(0, 255, 0), thickness=10, line_length_x=200, line_length_y=200):
+    x1, y1 = top_left
+    x2, y2 = bottom_right
+
+    cv2.line(img, (x1, y1), (x1, y1 + line_length_y), color, thickness)  # top-left
+    cv2.line(img, (x1, y1), (x1 + line_length_x, y1), color, thickness)
+
+    cv2.line(img, (x1, y2), (x1, y2 - line_length_y), color, thickness)  # bottom-left
+    cv2.line(img, (x1, y2), (x1 + line_length_x, y2), color, thickness)
+
+    cv2.line(img, (x2, y1), (x2 - line_length_x, y1), color, thickness)  # top-right
+    cv2.line(img, (x2, y1), (x2, y1 + line_length_y), color, thickness)
+
+    cv2.line(img, (x2, y2), (x2, y2 - line_length_y), color, thickness)  # bottom-right
+    cv2.line(img, (x2, y2), (x2 - line_length_x, y2), color, thickness)
+
+    return img
+
+
+def process_video(results, threshold=None):
+    """
+    Procesa el video para mostrar las predicciones de placas según un umbral opcional.
+    
+    Args:
+        results (pd.DataFrame): DataFrame con los resultados de predicción.
+        threshold (float, optional): Umbral para filtrar las predicciones por `license_number_score`.
+                                     Si es None, se mostrarán todas las predicciones.
+    """
+    # Cargar video
+    video_path = os.path.join(
+        '.',
+        'plate-recognition',
+        'example.mp4'
+    )
+    cap = cv2.VideoCapture(video_path)
+
+    fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Codec
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    out = cv2.VideoWriter('./out.mp4', fourcc, fps, (width, height))
+
+    frame_nmr = -1
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+
+    print('Writing video...')
+    
+    # Procesar cada frame
+    ret = True
+    while ret:
+        ret, frame = cap.read()
+        frame_nmr += 1
+        if ret:
+            # Filtrar DataFrame por el frame actual
+            df_ = results[results['frame_nmr'] == frame_nmr]
+            if threshold is not None:
+                # Aplicar umbral si está definido
+                df_ = df_[df_['license_number_score'] >= threshold]
+            
+            for row_indx in range(len(df_)):
+                # Extraer datos de la fila actual
+                car_id = df_.iloc[row_indx]['car_id']
+                license_plate_number = df_.iloc[row_indx]['license_number']
+                license_score = df_.iloc[row_indx]['license_number_score']
+
+                # Dibujar el borde del auto
+                car_x1, car_y1, car_x2, car_y2 = ast.literal_eval(df_.iloc[row_indx]['car_bbox'].replace('[ ', '[').replace('   ', ' ').replace('  ', ' ').replace(' ', ','))
+                draw_border(frame, (int(car_x1), int(car_y1)), (int(car_x2), int(car_y2)), (0, 255, 0), 25, line_length_x=200, line_length_y=200)
+
+                # Dibujar la placa
+                x1, y1, x2, y2 = ast.literal_eval(df_.iloc[row_indx]['license_plate_bbox'].replace('[ ', '[').replace('   ', ' ').replace('  ', ' ').replace(' ', ','))
+                cv2.rectangle(frame, (int(x1), int(y1)), (int(x2), int(y2)), (0, 0, 255), 12)
+
+                # Mostrar el número de placa y el score
+                try:
+                    # Texto con el número de placa y el score
+                    text = f"{license_plate_number} ({license_score:.2f})"
+                    (text_width, text_height), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 2, 3)
+                    cv2.putText(frame, text, (int(x1), int(y1) - 10), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (0, 255, 255), 4)
+
+                except Exception as e:
+                    print(f"Error: {e}")
+            
+            out.write(frame)
+            frame = cv2.resize(frame, (1920, 1080))
+
+    out.release()
+    cap.release()
+
+
+# Cargar resultados de predicciones
+results = pd.read_csv('./test.csv')
+
+# Ejemplo 1: Sin umbral (mostrar todas las predicciones)
+process_video(results)
+
+# Ejemplo 2: Con un umbral definido
+#process_video(results, threshold=0.15)

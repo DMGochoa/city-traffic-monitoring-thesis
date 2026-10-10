@@ -1,0 +1,2 @@
+engine,scale,workload,repeat,elapsed_s,rowcount,ts_run,preview,error
+spark,s100K,w5,0,294.5422,100,2026-05-31T18:34:06+00:00,"[{'items': [0], 'freq': 723}, {'items': [1], 'freq': 710}, {'items': [1, 0], 'freq': 704}, {'items': [3], 'freq': 612}, {'items': [2], 'freq': 583}]",

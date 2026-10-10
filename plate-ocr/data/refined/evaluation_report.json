@@ -1,0 +1,37 @@
+{
+  "n_reviewed": 27,
+  "engines": {
+    "easyocr": {
+      "n": 27,
+      "exact_accuracy": 0.5925925925925926,
+      "mean_cer": 0.2716049382716049,
+      "mean_latency_ms": 67.50740740740741,
+      "empty_recall": 1.0,
+      "errors": 0
+    },
+    "gemma": {
+      "n": 27,
+      "exact_accuracy": 0.8148148148148148,
+      "mean_cer": 0.15432098765432098,
+      "mean_latency_ms": 2898.8874074074074,
+      "empty_recall": 1.0,
+      "errors": 0
+    },
+    "tesseract": {
+      "n": 27,
+      "exact_accuracy": 0.2222222222222222,
+      "mean_cer": 0.7777777777777778,
+      "mean_latency_ms": 114.05407407407407,
+      "empty_recall": 1.0,
+      "errors": 0
+    },
+    "olmocr": {
+      "n": 27,
+      "exact_accuracy": 0.7777777777777778,
+      "mean_cer": 0.08641975308641975,
+      "mean_latency_ms": 522.6062962962963,
+      "empty_recall": 1.0,
+      "errors": 0
+    }
+  }
+}

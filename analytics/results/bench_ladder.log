@@ -1,0 +1,330 @@
+===POSTGRES START===
+Mon Jun  8 03:18:22 PM UTC 2026
+[bench] engines=['postgres'] scales=['s50K', 's100K', 's150K', 's200K', 's500K', 's1M', 's10M', 's15M'] workloads=['w1', 'w2', 'w3', 'w4', 'w5'] repeats=3 warmup=1
+[bench] out=analytics/results/results_ladder.csv
+[bench] Postgres: abriendo conexion...
+[bench] postgres | s50K | w1 | rep 1/3
+           elapsed=0.018s rows=500
+[bench] postgres | s50K | w1 | rep 2/3
+           elapsed=0.017s rows=500
+[bench] postgres | s50K | w1 | rep 3/3
+           elapsed=0.018s rows=500
+[bench] postgres | s50K | w2 | rep 1/3
+           elapsed=0.013s rows=21
+[bench] postgres | s50K | w2 | rep 2/3
+           elapsed=0.012s rows=21
+[bench] postgres | s50K | w2 | rep 3/3
+           elapsed=0.013s rows=21
+[bench] postgres | s50K | w3 | rep 1/3
+           elapsed=0.001s rows=24
+[bench] postgres | s50K | w3 | rep 2/3
+           elapsed=0.001s rows=24
+[bench] postgres | s50K | w3 | rep 3/3
+           elapsed=0.001s rows=24
+[bench] postgres | s50K | w4 | rep 1/3
+           elapsed=0.092s rows=1000
+[bench] postgres | s50K | w4 | rep 2/3
+           elapsed=0.093s rows=1000
+[bench] postgres | s50K | w4 | rep 3/3
+           elapsed=0.097s rows=1000
+[bench] postgres | s50K | w5 | rep 1/3
+           elapsed=0.796s rows=100
+[bench] postgres | s50K | w5 | rep 2/3
+           elapsed=0.788s rows=100
+[bench] postgres | s50K | w5 | rep 3/3
+           elapsed=0.808s rows=100
+[bench] postgres | s100K | w1 | rep 1/3
+           elapsed=0.033s rows=500
+[bench] postgres | s100K | w1 | rep 2/3
+           elapsed=0.032s rows=500
+[bench] postgres | s100K | w1 | rep 3/3
+           elapsed=0.032s rows=500
+[bench] postgres | s100K | w2 | rep 1/3
+           elapsed=0.022s rows=21
+[bench] postgres | s100K | w2 | rep 2/3
+           elapsed=0.022s rows=21
+[bench] postgres | s100K | w2 | rep 3/3
+           elapsed=0.023s rows=21
+[bench] postgres | s100K | w3 | rep 1/3
+           elapsed=0.001s rows=95
+[bench] postgres | s100K | w3 | rep 2/3
+           elapsed=0.001s rows=95
+[bench] postgres | s100K | w3 | rep 3/3
+           elapsed=0.001s rows=95
+[bench] postgres | s100K | w4 | rep 1/3
+           elapsed=0.162s rows=1000
+[bench] postgres | s100K | w4 | rep 2/3
+           elapsed=0.165s rows=1000
+[bench] postgres | s100K | w4 | rep 3/3
+           elapsed=0.173s rows=1000
+[bench] postgres | s100K | w5 | rep 1/3
+           elapsed=1.906s rows=100
+[bench] postgres | s100K | w5 | rep 2/3
+           elapsed=1.966s rows=100
+[bench] postgres | s100K | w5 | rep 3/3
+           elapsed=1.928s rows=100
+[bench] postgres | s150K | w1 | rep 1/3
+           elapsed=0.046s rows=500
+[bench] postgres | s150K | w1 | rep 2/3
+           elapsed=0.046s rows=500
+[bench] postgres | s150K | w1 | rep 3/3
+           elapsed=0.046s rows=500
+[bench] postgres | s150K | w2 | rep 1/3
+           elapsed=0.032s rows=21
+[bench] postgres | s150K | w2 | rep 2/3
+           elapsed=0.032s rows=21
+[bench] postgres | s150K | w2 | rep 3/3
+           elapsed=0.033s rows=21
+[bench] postgres | s150K | w3 | rep 1/3
+           elapsed=0.001s rows=121
+[bench] postgres | s150K | w3 | rep 2/3
+           elapsed=0.001s rows=121
+[bench] postgres | s150K | w3 | rep 3/3
+           elapsed=0.001s rows=121
+[bench] postgres | s150K | w4 | rep 1/3
+           elapsed=0.262s rows=1000
+[bench] postgres | s150K | w4 | rep 2/3
+           elapsed=0.258s rows=1000
+[bench] postgres | s150K | w4 | rep 3/3
+           elapsed=0.256s rows=1000
+[bench] postgres | s150K | w5 | rep 1/3
+           elapsed=3.133s rows=100
+[bench] postgres | s150K | w5 | rep 2/3
+           elapsed=3.061s rows=100
+[bench] postgres | s150K | w5 | rep 3/3
+           elapsed=3.104s rows=100
+[bench] postgres | s200K | w1 | rep 1/3
+           elapsed=0.061s rows=500
+[bench] postgres | s200K | w1 | rep 2/3
+           elapsed=0.060s rows=500
+[bench] postgres | s200K | w1 | rep 3/3
+           elapsed=0.061s rows=500
+[bench] postgres | s200K | w2 | rep 1/3
+           elapsed=0.041s rows=21
+[bench] postgres | s200K | w2 | rep 2/3
+           elapsed=0.041s rows=21
+[bench] postgres | s200K | w2 | rep 3/3
+           elapsed=0.040s rows=21
+[bench] postgres | s200K | w3 | rep 1/3
+           elapsed=0.001s rows=121
+[bench] postgres | s200K | w3 | rep 2/3
+           elapsed=0.001s rows=121
+[bench] postgres | s200K | w3 | rep 3/3
+           elapsed=0.001s rows=121
+[bench] postgres | s200K | w4 | rep 1/3
+           elapsed=0.345s rows=1000
+[bench] postgres | s200K | w4 | rep 2/3
+           elapsed=0.344s rows=1000
+[bench] postgres | s200K | w4 | rep 3/3
+           elapsed=0.340s rows=1000
+[bench] postgres | s200K | w5 | rep 1/3
+           elapsed=4.032s rows=100
+[bench] postgres | s200K | w5 | rep 2/3
+           elapsed=4.033s rows=100
+[bench] postgres | s200K | w5 | rep 3/3
+           elapsed=4.092s rows=100
+[bench] postgres | s500K | w1 | rep 1/3
+           elapsed=0.121s rows=1000
+[bench] postgres | s500K | w1 | rep 2/3
+           elapsed=0.122s rows=1000
+[bench] postgres | s500K | w1 | rep 3/3
+           elapsed=0.121s rows=1000
+[bench] postgres | s500K | w2 | rep 1/3
+           elapsed=0.084s rows=21
+[bench] postgres | s500K | w2 | rep 2/3
+           elapsed=0.083s rows=21
+[bench] postgres | s500K | w2 | rep 3/3
+           elapsed=0.084s rows=21
+[bench] postgres | s500K | w3 | rep 1/3
+           elapsed=0.001s rows=121
+[bench] postgres | s500K | w3 | rep 2/3
+           elapsed=0.001s rows=121
+[bench] postgres | s500K | w3 | rep 3/3
+           elapsed=0.001s rows=121
+[bench] postgres | s500K | w4 | rep 1/3
+           elapsed=0.880s rows=1000
+[bench] postgres | s500K | w4 | rep 2/3
+           elapsed=0.873s rows=1000
+[bench] postgres | s500K | w4 | rep 3/3
+           elapsed=0.889s rows=1000
+[bench] postgres | s500K | w5 | rep 1/3
+           elapsed=11.239s rows=100
+[bench] postgres | s500K | w5 | rep 2/3
+           elapsed=10.669s rows=100
+[bench] postgres | s500K | w5 | rep 3/3
+           elapsed=11.144s rows=100
+[bench] postgres | s1M | w1 | rep 1/3
+           elapsed=0.236s rows=1500
+[bench] postgres | s1M | w1 | rep 2/3
+           elapsed=0.237s rows=1500
+[bench] postgres | s1M | w1 | rep 3/3
+           elapsed=0.240s rows=1500
+[bench] postgres | s1M | w2 | rep 1/3
+           elapsed=0.162s rows=21
+[bench] postgres | s1M | w2 | rep 2/3
+           elapsed=0.164s rows=21
+[bench] postgres | s1M | w2 | rep 3/3
+           elapsed=0.163s rows=21
+[bench] postgres | s1M | w3 | rep 1/3
+           elapsed=0.001s rows=121
+[bench] postgres | s1M | w3 | rep 2/3
+           elapsed=0.001s rows=121
+[bench] postgres | s1M | w3 | rep 3/3
+           elapsed=0.001s rows=121
+[bench] postgres | s1M | w4 | rep 1/3
+           elapsed=1.667s rows=1000
+[bench] postgres | s1M | w4 | rep 2/3
+           elapsed=1.644s rows=1000
+[bench] postgres | s1M | w4 | rep 3/3
+           elapsed=1.664s rows=1000
+[bench] postgres | s1M | w5 | rep 1/3
+           elapsed=24.025s rows=100
+[bench] postgres | s1M | w5 | rep 2/3
+           elapsed=24.374s rows=100
+[bench] postgres | s1M | w5 | rep 3/3
+           elapsed=24.053s rows=100
+[bench] postgres | s10M | w1 | rep 1/3
+           elapsed=0.712s rows=12000
+[bench] postgres | s10M | w1 | rep 2/3
+           elapsed=0.672s rows=12000
+[bench] postgres | s10M | w1 | rep 3/3
+           elapsed=0.625s rows=12000
+[bench] postgres | s10M | w2 | rep 1/3
+           elapsed=0.414s rows=21
+[bench] postgres | s10M | w2 | rep 2/3
+           elapsed=0.440s rows=21
+[bench] postgres | s10M | w2 | rep 3/3
+           elapsed=0.412s rows=21
+[bench] postgres | s10M | w3 | rep 1/3
+           elapsed=0.001s rows=121
+[bench] postgres | s10M | w3 | rep 2/3
+           elapsed=0.001s rows=121
+[bench] postgres | s10M | w3 | rep 3/3
+           elapsed=0.001s rows=121
+[bench] postgres | s10M | w4 | rep 1/3
+           elapsed=22.727s rows=1000
+[bench] postgres | s10M | w4 | rep 2/3
+           elapsed=22.860s rows=1000
+[bench] postgres | s10M | w4 | rep 3/3
+           elapsed=22.789s rows=1000
+[bench] postgres | s10M | w5 | rep 1/3
+           elapsed=366.377s rows=100
+[bench] postgres | s10M | w5 | rep 2/3
+           elapsed=363.282s rows=100
+[bench] postgres | s10M | w5 | rep 3/3
+           elapsed=367.682s rows=100
+[bench] postgres | s15M | w1 | rep 1/3
+           elapsed=1.329s rows=12000
+[bench] postgres | s15M | w1 | rep 2/3
+           elapsed=1.133s rows=12000
+[bench] postgres | s15M | w1 | rep 3/3
+           elapsed=0.972s rows=12000
+[bench] postgres | s15M | w2 | rep 1/3
+           elapsed=0.625s rows=21
+[bench] postgres | s15M | w2 | rep 2/3
+           elapsed=0.649s rows=21
+[bench] postgres | s15M | w2 | rep 3/3
+           elapsed=0.618s rows=21
+[bench] postgres | s15M | w3 | rep 1/3
+           elapsed=0.001s rows=121
+[bench] postgres | s15M | w3 | rep 2/3
+           elapsed=0.001s rows=121
+[bench] postgres | s15M | w3 | rep 3/3
+           elapsed=0.001s rows=121
+[bench] postgres | s15M | w4 | rep 1/3
+           elapsed=37.427s rows=1000
+[bench] postgres | s15M | w4 | rep 2/3
+           elapsed=37.314s rows=1000
+[bench] postgres | s15M | w4 | rep 3/3
+           elapsed=37.208s rows=1000
+[bench] postgres | s15M | w5 | rep 1/3
+           elapsed=631.105s rows=100
+[bench] postgres | s15M | w5 | rep 2/3
+           elapsed=656.813s rows=100
+[bench] postgres | s15M | w5 | rep 3/3
+           elapsed=653.962s rows=100
+[bench] Resultados en analytics/results/results_ladder.csv
+===SPARK START===
+Mon Jun  8 04:27:53 PM UTC 2026
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/06/08 16:28:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+===SPARK RESTART 1rep Mon, Jun  8, 2026 12:50:51 PM===
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/06/08 17:50:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/06/08 17:50:56 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/06/08 17:58:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 17:58:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 17:59:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 17:59:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 17:59:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 17:59:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:00:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:00:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:00:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:00:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:01:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:01:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:01:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:01:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:02:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:02:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:02:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:02:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:03:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:03:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:03:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:03:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:04:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:04:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:04:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:04:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:05:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:05:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:05:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:05:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:06:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:06:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:06:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:06:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:07:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:07:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:07:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:07:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:08:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:08:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:08:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:08:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:09:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:09:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:09:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:09:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:10:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:10:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:10:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:10:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:11:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:11:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:11:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:11:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:12:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:12:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:12:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:12:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:13:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:13:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:13:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:13:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:14:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:14:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:14:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:14:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:15:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:15:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:15:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:15:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:16:10 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:16:25 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:16:40 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/06/08 18:16:55 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
