@@ -1,0 +1,5 @@
+services:
+  spark-master:
+    ports: !override
+      - "18080:8080"
+      - "7077:7077"

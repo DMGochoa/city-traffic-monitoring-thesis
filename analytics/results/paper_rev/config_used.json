@@ -1,0 +1,78 @@
+{
+  "data_dir": "/opt/tesis/data/sim_pereira",
+  "results_dir": "analytics/results",
+  "postgres": {
+    "dsn": "postgresql://tesis:tesis@postgres:5432/tesis",
+    "table": "detections",
+    "work_mem": "1GB",
+    "max_parallel_workers_per_gather": 4
+  },
+  "spark": {
+    "master": "spark://spark-master:7077",
+    "app_name": "tesis-bench-cluster",
+    "driver_memory": "5g",
+    "executor_memory": "10g",
+    "executor_cores": 4,
+    "cores_max": 16,
+    "shuffle_partitions": 400,
+    "max_partition_bytes": "128MB"
+  },
+  "bench": {
+    "repeats": 3,
+    "warmup": 1,
+    "timeout_seconds": 7200
+  },
+  "scales": {
+    "s50K": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T08:10:00"
+    },
+    "s100K": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T08:20:00"
+    },
+    "s150K": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T08:30:00"
+    },
+    "s200K": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T08:40:00"
+    },
+    "s500K": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T09:30:00"
+    },
+    "s1M": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T11:00:00"
+    },
+    "s2M": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T14:00:00"
+    },
+    "s5M": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-07T23:00:00"
+    },
+    "s7M": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-08T06:00:00"
+    },
+    "s10M": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-08T14:00:00"
+    },
+    "s15M": {
+      "start": "2026-05-07T08:00:00",
+      "end": "2026-05-09T05:00:00"
+    }
+  },
+  "workload_params": {
+    "w3_plate": "PBB926",
+    "w4_window_seconds": 120,
+    "w5_min_support": 0.05,
+    "w5_min_confidence": 0.5,
+    "w5_min_support_abs_sql": 50
+  }
+}

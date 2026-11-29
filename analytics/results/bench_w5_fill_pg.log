@@ -1,0 +1,22 @@
+[bench] engines=['postgres'] scales=['s2M', 's5M', 's7M'] workloads=['w5'] repeats=3 warmup=1
+[bench] out=analytics/results/results_w5_fill_pg.csv
+[bench] Postgres: abriendo conexion...
+[bench] postgres | s2M | w5 | rep 1/3
+           elapsed=70.221s rows=100
+[bench] postgres | s2M | w5 | rep 2/3
+           elapsed=58.097s rows=100
+[bench] postgres | s2M | w5 | rep 3/3
+           elapsed=57.606s rows=100
+[bench] postgres | s5M | w5 | rep 1/3
+           elapsed=138.458s rows=100
+[bench] postgres | s5M | w5 | rep 2/3
+           elapsed=180.180s rows=100
+[bench] postgres | s5M | w5 | rep 3/3
+           elapsed=138.808s rows=100
+[bench] postgres | s7M | w5 | rep 1/3
+           elapsed=247.084s rows=100
+[bench] postgres | s7M | w5 | rep 2/3
+           elapsed=216.364s rows=100
+[bench] postgres | s7M | w5 | rep 3/3
+           elapsed=246.531s rows=100
+[bench] Resultados en analytics/results/results_w5_fill_pg.csv

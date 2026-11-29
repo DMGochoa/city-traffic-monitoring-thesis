@@ -1,0 +1,2 @@
+engine,scale,workload,repeat,elapsed_s,rowcount,ts_run,preview,error
+spark,s50K,w5sj,0,127.4785,100,2026-11-20T01:05:13+00:00,"[{'c1': 0, 'c2': 1, 'n_placas': 404}, {'c1': 14, 'c2': 19, 'n_placas': 312}, {'c1': 19, 'c2': 20, 'n_placas': 311}, {'c1': 21, 'c2': 22, 'n_placas': 310}, {'c1': 14, 'c2': 20, 'n_placas': 309}]",

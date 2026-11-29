@@ -1,0 +1,7 @@
+engine,scale,workload,repeat,elapsed_s,rowcount,ts_run,preview,error
+spark,s10M,w5,0,644.9452,100,2026-11-25T01:08:49+00:00,"[{'items': [0], 'freq': 53887}, {'items': [1], 'freq': 53126}, {'items': [1, 0], 'freq': 52849}, {'items': [3], 'freq': 45647}, {'items': [2], 'freq': 45497}]",
+spark,s10M,w5,1,646.1869,100,2026-11-25T01:19:35+00:00,"[{'items': [0], 'freq': 53887}, {'items': [1], 'freq': 53126}, {'items': [1, 0], 'freq': 52849}, {'items': [3], 'freq': 45647}, {'items': [2], 'freq': 45497}]",
+spark,s10M,w5,2,641.2820,100,2026-11-25T01:30:17+00:00,"[{'items': [0], 'freq': 53887}, {'items': [1], 'freq': 53126}, {'items': [1, 0], 'freq': 52849}, {'items': [3], 'freq': 45647}, {'items': [2], 'freq': 45497}]",
+spark,s15M,w5,0,1009.0507,100,2026-11-25T02:04:11+00:00,"[{'items': [0], 'freq': 80630}, {'items': [1], 'freq': 79471}, {'items': [1, 0], 'freq': 79051}, {'items': [3], 'freq': 68608}, {'items': [2], 'freq': 68398}]",
+spark,s15M,w5,1,1022.7151,100,2026-11-25T02:21:13+00:00,"[{'items': [0], 'freq': 80630}, {'items': [1], 'freq': 79471}, {'items': [1, 0], 'freq': 79051}, {'items': [3], 'freq': 68608}, {'items': [2], 'freq': 68398}]",
+spark,s15M,w5,2,1037.1979,100,2026-11-25T02:38:30+00:00,"[{'items': [0], 'freq': 80630}, {'items': [1], 'freq': 79471}, {'items': [1, 0], 'freq': 79051}, {'items': [3], 'freq': 68608}, {'items': [2], 'freq': 68398}]",

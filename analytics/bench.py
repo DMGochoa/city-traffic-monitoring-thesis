@@ -50,7 +50,7 @@ def _instantiate(workload_name: str, params: dict[str, Any]) -> Workload:
         wparams["plate"] = params.get("w3_plate")
     elif workload_name == "w4":
         wparams["window_seconds"] = int(params.get("w4_window_seconds", 120))
-    elif workload_name == "w5":
+    elif workload_name in ("w5", "w5sj"):
         wparams["min_support"] = float(params.get("w5_min_support", 0.001))
         wparams["min_confidence"] = float(params.get("w5_min_confidence", 0.5))
         wparams["min_support_abs"] = int(params.get("w5_min_support_abs_sql", 50))

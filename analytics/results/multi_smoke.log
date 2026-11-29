@@ -1,0 +1,25 @@
+[paper_rev 02:40:12] ronda 0 | postgres | 5 celdas
+[paper_rev 02:40:13] r0 postgres s50K w5: 0.98s
+[paper_rev 02:40:13] r0 postgres s50K w2: 0.01s
+[paper_rev 02:40:13] r0 postgres s50K w1: 0.02s
+[paper_rev 02:40:13] r0 postgres s50K w3: 0.01s
+[paper_rev 02:40:13] r0 postgres s50K w4: 0.08s
+[paper_rev 02:40:13] ronda 0 | spark_noprune | 6 celdas
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 02:40:15 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[paper_rev 02:56:41] r0 spark_noprune s50K w5sj: 112.40s
+[paper_rev 03:00:24] r0 spark_noprune s50K w3: 223.27s
+[paper_rev 03:02:16] r0 spark_noprune s50K w1: 111.91s
+[paper_rev 03:04:08] r0 spark_noprune s50K w2: 112.11s
+[paper_rev 03:06:00] r0 spark_noprune s50K w4: 111.80s
+[paper_rev 03:09:45] r0 spark_noprune s50K w5: 225.13s
+[paper_rev 03:09:46] ronda 0 | spark_pruned | 6 celdas
+[paper_rev 03:18:17] r0 spark_pruned s50K w1: 1.85s
+[paper_rev 03:18:22] r0 spark_pruned s50K w5: 5.22s
+[paper_rev 03:18:24] r0 spark_pruned s50K w5sj: 1.90s
+[paper_rev 03:18:25] r0 spark_pruned s50K w2: 0.61s
+[paper_rev 03:18:26] r0 spark_pruned s50K w4: 1.25s
+[paper_rev 03:18:27] r0 spark_pruned s50K w3: 0.55s
+[paper_rev 03:18:27] === FIN RONDA 0 (0.64 h acumuladas) ===
+[paper_rev 03:18:27] TODO TERMINADO

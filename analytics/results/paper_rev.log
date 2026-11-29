@@ -1,0 +1,113 @@
+[paper_rev 02:03:22] === FASE plans ===
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 02:03:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[paper_rev 02:14:35] planes de Spark guardados
+[paper_rev 02:20:55] EXPLAIN ANALYZE s10M work_mem=256MB: 379.6s temp_written=3441418
+[paper_rev 02:27:28] EXPLAIN ANALYZE s10M work_mem=1GB: 393.1s temp_written=2430140
+[paper_rev 02:38:26] EXPLAIN ANALYZE s15M work_mem=256MB: 658.3s temp_written=5260022
+[paper_rev 02:49:32] EXPLAIN ANALYZE s15M work_mem=1GB: 665.8s temp_written=3659860
+[paper_rev 02:49:32] === FIN FASE plans (46.2 min) ===
+[paper_rev 02:49:32] === FASE pairs ===
+Traceback (most recent call last):
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 636, in main
+    phase_pairs(cfg, params, load_scales(cfg, a.pair_scales.split(",")))
+  File "/opt/tesis/analytics/scales.py", line 29, in load_scales
+    raise KeyError(f"Escala '{k}' no esta en el config; opciones: {list(raw.keys())}")
+KeyError: "Escala 's5M' no esta en el config; opciones: ['s50K', 's100K', 's150K', 's200K', 's500K', 's1M', 's10M', 's15M']"
+[paper_rev 02:49:32] === FIN FASE pairs (0.0 min) ===
+[paper_rev 02:49:32] === FASE dedup ===
+Traceback (most recent call last):
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 638, in main
+    phase_dedup(cfg, params)
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 412, in phase_dedup
+    for sc in load_scales(cfg, ["s50K"] if SMOKE else ["s50K", "s200K", "s1M", "s2M", "s5M", "s7M", "s10M", "s15M"]):
+  File "/opt/tesis/analytics/scales.py", line 29, in load_scales
+    raise KeyError(f"Escala '{k}' no esta en el config; opciones: {list(raw.keys())}")
+KeyError: "Escala 's2M' no esta en el config; opciones: ['s50K', 's100K', 's150K', 's200K', 's500K', 's1M', 's10M', 's15M']"
+[paper_rev 02:49:32] === FIN FASE dedup (0.0 min) ===
+[paper_rev 02:49:32] === FASE etl ===
+Traceback (most recent call last):
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 640, in main
+    phase_etl(cfg)
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 457, in phase_etl
+    for sc in load_scales(cfg, ["s50K"] if SMOKE else ["s1M", "s5M", "s15M"]):
+  File "/opt/tesis/analytics/scales.py", line 29, in load_scales
+    raise KeyError(f"Escala '{k}' no esta en el config; opciones: {list(raw.keys())}")
+KeyError: "Escala 's5M' no esta en el config; opciones: ['s50K', 's100K', 's150K', 's200K', 's500K', 's1M', 's10M', 's15M']"
+[paper_rev 02:51:10] === FIN FASE etl (1.6 min) ===
+[paper_rev 02:51:10] === FASE pruning ===
+[paper_rev 02:56:19] pruning s50K w1 calentamiento 2.5s
+[paper_rev 02:56:22] pruning s50K w1 rep0: 1.7s input=0MB
+[paper_rev 02:56:22] pruning s50K w1 rep1: 0.5s input=0MB
+[paper_rev 02:56:24] pruning s50K w3 calentamiento 1.9s
+[paper_rev 02:56:25] pruning s50K w3 rep0: 0.7s input=2MB
+[paper_rev 02:56:25] pruning s50K w3 rep1: 0.6s input=2MB
+[paper_rev 02:56:28] pruning s50K w5 calentamiento 2.8s
+[paper_rev 02:56:31] pruning s50K w5 rep0: 2.5s input=3MB
+[paper_rev 02:56:33] pruning s50K w5 rep1: 2.5s input=3MB
+[paper_rev 02:56:34] pruning s1M w1 calentamiento 0.7s
+[paper_rev 02:56:34] pruning s1M w1 rep0: 0.5s input=3MB
+[paper_rev 02:56:35] pruning s1M w1 rep1: 0.4s input=3MB
+[paper_rev 02:56:36] pruning s1M w3 calentamiento 0.6s
+[paper_rev 02:56:36] pruning s1M w3 rep0: 0.5s input=9MB
+[paper_rev 02:56:37] pruning s1M w3 rep1: 0.5s input=9MB
+[paper_rev 02:56:48] pruning s1M w5 calentamiento 11.3s
+[paper_rev 02:56:58] pruning s1M w5 rep0: 10.5s input=38MB
+[paper_rev 02:57:09] pruning s1M w5 rep1: 11.1s input=38MB
+Traceback (most recent call last):
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 642, in main
+    phase_pruning(cfg, params)
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 542, in phase_pruning
+    wl = _instantiate(wname, params)
+  File "/opt/tesis/analytics/bench.py", line 46, in _instantiate
+    cls = ALL_WORKLOADS[workload_name]
+KeyError: 'w5sj'
+[paper_rev 02:57:10] === FIN FASE pruning (6.0 min) ===
+[paper_rev 02:57:10] === FASE partitions ===
+[paper_rev 03:03:43] partitions=400 s1M w1 calentamiento 101.7s
+[paper_rev 03:05:24] partitions=400 s1M w1 rep0: 100.9s tasks=306
+[paper_rev 03:07:08] partitions=400 s1M w1 rep1: 103.9s tasks=306
+[paper_rev 03:10:55] partitions=400 s1M w5 calentamiento 226.8s
+[paper_rev 03:14:51] partitions=400 s1M w5 rep0: 235.8s tasks=630
+[paper_rev 03:18:40] partitions=400 s1M w5 rep1: 229.7s tasks=630
+[paper_rev 03:20:30] partitions=400 s10M w1 calentamiento 110.1s
+[paper_rev 03:22:19] partitions=400 s10M w1 rep0: 108.8s tasks=306
+[paper_rev 03:24:08] partitions=400 s10M w1 rep1: 108.6s tasks=306
+[paper_rev 03:35:08] partitions=400 s10M w5 calentamiento 660.3s
+[paper_rev 03:45:13] partitions=400 s10M w5 rep0: 604.8s tasks=708
+[paper_rev 03:51:37] partitions=200 s1M w1 calentamiento 101.7s
+[paper_rev 03:53:18] partitions=200 s1M w1 rep0: 100.8s tasks=306
+[paper_rev 03:55:00] partitions=200 s1M w1 rep1: 101.8s tasks=306
+[paper_rev 03:58:34] partitions=200 s1M w5 calentamiento 214.3s
+[paper_rev 04:02:07] partitions=200 s1M w5 rep0: 212.5s tasks=630
+[paper_rev 04:05:40] partitions=200 s1M w5 rep1: 213.5s tasks=630
+[paper_rev 04:07:24] partitions=200 s10M w1 calentamiento 103.3s
+[paper_rev 04:09:05] partitions=200 s10M w1 rep0: 101.6s tasks=306
+[paper_rev 04:10:49] partitions=200 s10M w1 rep1: 103.7s tasks=306
+[paper_rev 04:21:41] partitions=200 s10M w5 calentamiento 652.1s
+[paper_rev 04:31:59] partitions=200 s10M w5 rep0: 617.9s tasks=708
+[paper_rev 04:39:11] partitions=64 s1M w1 calentamiento 96.7s
+[paper_rev 04:40:48] partitions=64 s1M w1 rep0: 96.5s tasks=306
+[paper_rev 04:42:27] partitions=64 s1M w1 rep1: 98.4s tasks=306
+[paper_rev 04:45:54] partitions=64 s1M w5 calentamiento 207.1s
+[paper_rev 04:49:20] partitions=64 s1M w5 rep0: 206.1s tasks=624
+[paper_rev 04:52:46] partitions=64 s1M w5 rep1: 206.7s tasks=624
+[paper_rev 04:54:26] partitions=64 s10M w1 calentamiento 99.1s
+[paper_rev 04:56:05] partitions=64 s10M w1 rep0: 98.9s tasks=306
+[paper_rev 04:57:45] partitions=64 s10M w1 rep1: 100.0s tasks=306
+[paper_rev 05:08:38] partitions=64 s10M w5 calentamiento 654.0s
+[paper_rev 05:19:27] partitions=64 s10M w5 rep0: 648.4s tasks=714
+[paper_rev 05:24:11] partitions=800 s1M w1 calentamiento 106.0s
+[paper_rev 05:25:51] partitions=800 s1M w1 rep0: 100.2s tasks=306
+[paper_rev 05:27:33] partitions=800 s1M w1 rep1: 101.3s tasks=306
+[paper_rev 05:31:06] partitions=800 s1M w5 calentamiento 213.6s
+[paper_rev 05:34:38] partitions=800 s1M w5 rep0: 212.2s tasks=636
+[paper_rev 05:38:11] partitions=800 s1M w5 rep1: 212.4s tasks=636
+[paper_rev 05:39:52] partitions=800 s10M w1 calentamiento 101.1s
+[paper_rev 05:41:34] partitions=800 s10M w1 rep0: 101.9s tasks=306
+[paper_rev 05:43:15] partitions=800 s10M w1 rep1: 100.8s tasks=306
+[paper_rev 05:53:38] partitions=800 s10M w5 calentamiento 623.0s
+[paper_rev 06:03:37] partitions=800 s10M w5 rep0: 599.7s tasks=702
+[paper_rev 06:03:37] === FIN FASE partitions (186.5 min) ===
+[paper_rev 06:03:37] TODO TERMINADO

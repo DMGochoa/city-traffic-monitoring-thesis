@@ -1,0 +1,25 @@
+===W5SJ LADDER Fri Nov 20 01:05:28 AM UTC 2026===
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/20 01:05:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[bench] engines=['spark'] scales=['s50K', 's100K', 's150K', 's200K', 's500K', 's1M', 's10M', 's15M'] workloads=['w5sj'] repeats=1 warmup=0
+[bench] out=analytics/results/results_w5sj_ladder.csv
+[bench] Spark: iniciando SparkSession...
+[bench] spark    | s50K | w5sj | rep 1/1
+           elapsed=130.892s rows=100
+[bench] spark    | s100K | w5sj | rep 1/1
+           elapsed=120.269s rows=100
+[bench] spark    | s150K | w5sj | rep 1/1
+           elapsed=127.459s rows=100
+[bench] spark    | s200K | w5sj | rep 1/1
+           elapsed=134.961s rows=100
+[bench] spark    | s500K | w5sj | rep 1/1
+           elapsed=122.328s rows=100
+[bench] spark    | s1M | w5sj | rep 1/1
+           elapsed=119.901s rows=100
+[bench] spark    | s10M | w5sj | rep 1/1
+           elapsed=315.199s rows=100
+[bench] spark    | s15M | w5sj | rep 1/1
+           elapsed=455.098s rows=100
+[bench] Resultados en analytics/results/results_w5sj_ladder.csv
+===DONE Fri Nov 20 01:36:30 AM UTC 2026===

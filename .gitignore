@@ -57,3 +57,14 @@ hola.md
 detections.csv
 test.csv
 test_interpolated.csv
+
+# ---------- Resultados del benchmark ----------
+# Event logs de Spark (~15-25 MB cada uno): se regeneran al correr
+analytics/results/**/eventlogs/
+# Corrida en curso o de prueba de 20-30 M
+analytics/results/multi_big_smoke*
+analytics/results/multi_runs_big*
+
+# ---------- Copias de conflicto de OneDrive y respaldos ----------
+*-diego.*
+*.antes-restaurar-onedrive

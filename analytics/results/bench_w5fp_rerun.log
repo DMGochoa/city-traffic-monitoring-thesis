@@ -1,0 +1,19 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/25 00:44:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[bench] engines=['spark'] scales=['s10M', 's15M'] workloads=['w5'] repeats=3 warmup=1
+[bench] out=analytics/results/results_w5fp_rerun.csv
+[bench] Spark: iniciando SparkSession...
+[bench] spark    | s10M | w5 | rep 1/3
+           elapsed=644.945s rows=100
+[bench] spark    | s10M | w5 | rep 2/3
+           elapsed=646.187s rows=100
+[bench] spark    | s10M | w5 | rep 3/3
+           elapsed=641.282s rows=100
+[bench] spark    | s15M | w5 | rep 1/3
+           elapsed=1009.051s rows=100
+[bench] spark    | s15M | w5 | rep 2/3
+           elapsed=1022.715s rows=100
+[bench] spark    | s15M | w5 | rep 3/3
+           elapsed=1037.198s rows=100
+[bench] Resultados en analytics/results/results_w5fp_rerun.csv

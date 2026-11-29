@@ -1,0 +1,31 @@
+[paper_rev 00:47:46] === FASE plans ===
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 00:47:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[paper_rev 01:08:48] planes de Spark guardados
+[paper_rev 01:08:50] EXPLAIN ANALYZE s50K work_mem=256MB: 1.3s temp_written=0
+[paper_rev 01:08:50] === FIN FASE plans (21.1 min) ===
+[paper_rev 01:08:50] === FASE pairs ===
+[paper_rev 01:08:51] pairs PG s50K: 1.0s
+[paper_rev 01:23:40] pairs FP s50K: 514.6s, 9648 itemsets, 373 pares
+[paper_rev 01:23:41] === FIN FASE pairs (14.8 min) ===
+[paper_rev 01:23:41] === FASE dedup ===
+[paper_rev 01:23:41] dedup stats s50K: 0.1s
+[paper_rev 01:23:42] dedup s50K dedup rep0: 0.8s
+[paper_rev 01:23:44] dedup s50K no_dedup rep0: 1.8s
+[paper_rev 01:23:44] === FIN FASE dedup (0.0 min) ===
+[paper_rev 01:23:44] === FASE etl ===
+Traceback (most recent call last):
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 587, in main
+    phase_etl(cfg)
+  File "/opt/tesis/analytics/paper_rev/run_paper_rev.py", line 451, in phase_etl
+    from ..loaders import postgres_loader as L
+  File "/opt/tesis/analytics/loaders/postgres_loader.py", line 14, in <module>
+    import pyarrow.parquet as pq
+ModuleNotFoundError: No module named 'pyarrow'
+[paper_rev 01:23:44] === FIN FASE etl (0.0 min) ===
+[paper_rev 01:23:44] === FASE partitions ===
+[paper_rev 01:32:16] partitions=64 s50K w1 rep0: 144.3s tasks=306
+[paper_rev 01:36:58] partitions=64 s50K w5 rep0: 282.2s tasks=612
+[paper_rev 01:36:59] === FIN FASE partitions (13.3 min) ===
+[paper_rev 01:36:59] TODO TERMINADO

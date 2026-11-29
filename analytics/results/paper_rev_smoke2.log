@@ -1,0 +1,12 @@
+[paper_rev 01:38:37] === FASE etl ===
+[paper_rev 01:41:22] etl s50K: 348,151 filas, total 3.6s (copy 2.1s)
+[paper_rev 01:41:23] === FIN FASE etl (2.8 min) ===
+[paper_rev 01:41:23] === FASE pruning ===
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 01:41:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[paper_rev 01:47:58] pruning s50K w1 calentamiento 4.6s
+[paper_rev 01:48:03] pruning s50K w1 rep0: 3.4s input=0MB
+[paper_rev 01:48:04] pruning s50K w1 rep1: 1.6s input=0MB
+[paper_rev 01:48:04] === FIN FASE pruning (6.7 min) ===
+[paper_rev 01:48:04] TODO TERMINADO

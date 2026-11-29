@@ -44,12 +44,30 @@ scales:
   s1M:
     start: "2026-05-07T08:00:00"
     end:   "2026-05-07T11:00:00"   # ~3 h     -> ~1 M filas
+  s2M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-07T14:00:00"   # ~6 h     -> ~2.0 M filas (control W5)
+  s5M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-07T23:00:00"   # ~15 h    -> ~5.0 M filas (control W5)
+  s7M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-08T06:00:00"   # ~22 h    -> ~7.4 M filas (control W5)
   s10M:
     start: "2026-05-07T08:00:00"
     end:   "2026-05-08T14:00:00"   # ~30 h    -> ~10 M filas
   s15M:
     start: "2026-05-07T08:00:00"
     end:   "2026-05-09T05:00:00"   # ~45 h    -> ~15 M filas
+  s20M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-09T20:00:00"   # ~60 h    -> ~20 M filas (horizonte ampliado)
+  s25M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-10T11:00:00"   # ~75 h    -> ~25 M filas (horizonte ampliado)
+  s30M:
+    start: "2026-05-07T08:00:00"
+    end:   "2026-05-11T02:00:00"   # ~90 h    -> ~30 M filas (horizonte ampliado)
 
 workload_params:
   w3_plate: PBB926

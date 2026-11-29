@@ -1,0 +1,87 @@
+[paper_rev 06:07:16] === FASE pairs ===
+[paper_rev 06:07:17] pairs PG s50K: 0.8s
+[paper_rev 06:07:21] pairs PG s200K: 4.0s
+[paper_rev 06:07:45] pairs PG s1M: 22.9s
+[paper_rev 06:10:06] pairs PG s5M: 141.5s
+[paper_rev 06:15:47] pairs PG s10M: 340.2s
+[paper_rev 06:25:40] pairs PG s15M: 593.0s
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 06:25:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[paper_rev 06:33:54] pairs FP s50K: 313.0s, 9648 itemsets, 373 pares
+[paper_rev 06:39:05] pairs FP s200K: 309.8s, 179878 itemsets, 882 pares
+[paper_rev 06:44:26] pairs FP s1M: 320.7s, 1177868 itemsets, 1626 pares
+[paper_rev 06:51:35] pairs FP s5M: 427.0s, 3773117 itemsets, 1792 pares
+[paper_rev 07:03:57] pairs FP s10M: 738.0s, 6174585 itemsets, 1920 pares
+[paper_rev 07:22:49] pairs FP s15M: 1128.6s, 6220675 itemsets, 1961 pares
+[paper_rev 07:22:50] === FIN FASE pairs (75.6 min) ===
+[paper_rev 07:22:50] === FASE dedup ===
+[paper_rev 07:22:50] dedup stats s50K: 0.1s
+[paper_rev 07:22:51] dedup stats s200K: 0.3s
+[paper_rev 07:22:53] dedup stats s1M: 2.0s
+[paper_rev 07:22:57] dedup stats s2M: 4.3s
+[paper_rev 07:23:10] dedup stats s5M: 12.7s
+[paper_rev 07:23:29] dedup stats s7M: 19.1s
+[paper_rev 07:23:54] dedup stats s10M: 25.6s
+[paper_rev 07:24:35] dedup stats s15M: 40.1s
+[paper_rev 07:24:57] dedup s1M dedup rep0: 22.7s
+[paper_rev 07:25:20] dedup s1M dedup rep1: 22.9s
+[paper_rev 07:25:43] dedup s1M dedup rep2: 22.9s
+[paper_rev 07:26:05] dedup s1M no_dedup rep0: 22.3s
+[paper_rev 07:26:28] dedup s1M no_dedup rep1: 22.1s
+[paper_rev 07:26:50] dedup s1M no_dedup rep2: 22.3s
+[paper_rev 07:29:12] dedup s5M dedup rep0: 142.2s
+[paper_rev 07:31:35] dedup s5M dedup rep1: 142.4s
+[paper_rev 07:33:57] dedup s5M dedup rep2: 142.5s
+[paper_rev 07:35:58] dedup s5M no_dedup rep0: 121.2s
+[paper_rev 07:38:07] dedup s5M no_dedup rep1: 128.7s
+[paper_rev 07:40:08] dedup s5M no_dedup rep2: 121.4s
+[paper_rev 07:45:57] dedup s10M dedup rep0: 348.1s
+[paper_rev 07:51:45] dedup s10M dedup rep1: 348.3s
+[paper_rev 07:56:19] dedup s10M no_dedup rep0: 274.2s
+[paper_rev 08:00:27] dedup s10M no_dedup rep1: 247.7s
+[paper_rev 08:00:27] === FIN FASE dedup (37.6 min) ===
+[paper_rev 08:00:27] === FASE etl ===
+[paper_rev 08:03:33] etl s1M: 1,027,051 filas, total 6.2s (copy 3.7s)
+[paper_rev 08:04:01] etl s5M: 5,052,596 filas, total 28.5s (copy 17.3s)
+[paper_rev 08:06:00] etl s15M: 15,159,860 filas, total 118.4s (copy 51.2s)
+[paper_rev 08:06:00] === FIN FASE etl (5.6 min) ===
+[paper_rev 08:06:00] === FASE pruning ===
+[paper_rev 08:18:37] pruning s50K w1 calentamiento 2.3s
+[paper_rev 08:18:38] pruning s50K w1 rep0: 0.4s input=0MB
+[paper_rev 08:18:40] pruning s50K w1 rep1: 1.7s input=0MB
+[paper_rev 08:18:42] pruning s50K w3 calentamiento 2.2s
+[paper_rev 08:18:42] pruning s50K w3 rep0: 0.5s input=2MB
+[paper_rev 08:18:43] pruning s50K w3 rep1: 0.7s input=2MB
+[paper_rev 08:18:45] pruning s50K w5 calentamiento 2.4s
+[paper_rev 08:18:47] pruning s50K w5 rep0: 1.2s input=3MB
+[paper_rev 08:18:49] pruning s50K w5 rep1: 2.3s input=3MB
+[paper_rev 08:18:50] pruning s1M w1 calentamiento 0.6s
+[paper_rev 08:18:50] pruning s1M w1 rep0: 0.5s input=3MB
+[paper_rev 08:18:51] pruning s1M w1 rep1: 0.5s input=3MB
+[paper_rev 08:18:51] pruning s1M w3 calentamiento 0.5s
+[paper_rev 08:18:52] pruning s1M w3 rep0: 0.5s input=9MB
+[paper_rev 08:18:52] pruning s1M w3 rep1: 0.5s input=9MB
+[paper_rev 08:19:05] pruning s1M w5 calentamiento 12.8s
+[paper_rev 08:19:15] pruning s1M w5 rep0: 10.4s input=38MB
+[paper_rev 08:19:26] pruning s1M w5 rep1: 10.5s input=38MB
+[paper_rev 08:19:32] pruning s1M w5sj calentamiento 5.8s
+[paper_rev 08:19:37] pruning s1M w5sj rep0: 4.9s input=5MB
+[paper_rev 08:19:41] pruning s1M w5sj rep1: 4.1s input=5MB
+[paper_rev 08:19:42] pruning s10M w1 calentamiento 1.3s
+[paper_rev 08:19:44] pruning s10M w1 rep0: 1.2s input=28MB
+[paper_rev 08:19:45] pruning s10M w1 rep1: 1.2s input=28MB
+[paper_rev 08:26:46] pruning s10M w5 calentamiento 421.1s
+[paper_rev 08:33:32] pruning s10M w5 rep0: 406.4s input=370MB
+[paper_rev 08:40:08] pruning s10M w5 rep1: 396.3s input=370MB
+[paper_rev 08:41:12] pruning s10M w5sj calentamiento 63.8s
+[paper_rev 08:43:01] pruning s10M w5sj rep0: 108.8s input=47MB
+[paper_rev 08:43:56] pruning s10M w5sj rep1: 55.0s input=47MB
+[paper_rev 08:58:04] pruning s15M w5 calentamiento 847.8s
+[paper_rev 09:11:11] pruning s15M w5 rep0: 786.9s input=561MB
+[paper_rev 09:24:47] pruning s15M w5 rep1: 815.8s input=561MB
+[paper_rev 09:26:58] pruning s15M w5sj calentamiento 130.6s
+[paper_rev 09:28:54] pruning s15M w5sj rep0: 115.9s input=70MB
+[paper_rev 09:30:31] pruning s15M w5sj rep1: 97.3s input=70MB
+[paper_rev 09:30:32] === FIN FASE pruning (84.5 min) ===
+[paper_rev 09:30:32] TODO TERMINADO
