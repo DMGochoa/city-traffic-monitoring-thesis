@@ -1,0 +1,9 @@
+Parámetro,Valor,Justificación
+KAFKA_BROKER_ID,1,Identificador del broker (despliegue single-node).
+KAFKA_NUM_PARTITIONS,3,Particiones por defecto en topics nuevos; habilita paralelismo en consumidores.
+KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR,1,Replicación mínima (un solo broker).
+KAFKA_ZOOKEEPER_CONNECT,zookeeper:2181,Conexión al servicio de coordinación.
+KAFKA_ADVERTISED_LISTENERS,"PLAINTEXT://kafka:29092, PLAINTEXT_HOST://localhost:9092",Listener intra-red Docker (29092) y externo desde el host (9092).
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP,"PLAINTEXT:PLAINTEXT, PLAINTEXT_HOST:PLAINTEXT",Mapeo de protocolos (sin TLS en entorno de prueba).
+KAFKA_INTER_BROKER_LISTENER_NAME,PLAINTEXT,Listener usado para comunicación entre brokers.
+Topic,plate-events,Topic único de eventos; nombre fijado en src/producer/main.py.

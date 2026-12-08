@@ -1,0 +1,4 @@
+Num_Consumers,Num_Producers,Throughput_max_eps,Rate_at_max,Saturation_rate,Throughput_at_75k,Success_rate_at_75k_pct
+1,3,52455.11,75000,50000,52455.11,70.06
+2,3,53176.46,75000,50000,53176.46,71.34
+3,3,55454.13,75000,50000,55454.13,74.17

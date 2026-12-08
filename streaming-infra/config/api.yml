@@ -1,0 +1,20 @@
+api:
+  title: "Plate Recognition API"
+  version: "1.0.0"
+  cors:
+    allowed_origins: ["*"]
+    allowed_methods: ["*"]
+    allowed_headers: ["*"]
+  
+data:
+  paths:
+    raw_events: "/tmp/processed/raw_events"
+    suspicious_events: "/tmp/processed/suspicious_events"
+    statistics: "/tmp/processed/statistics"
+
+spark:
+  app_name: "PlateEventsAPI"
+  master: "local[*]"
+  config:
+    spark.sql.extensions: "io.delta.sql.DeltaSparkSessionExtension"
+    spark.sql.catalog.spark_catalog: "org.apache.spark.sql.delta.catalog.DeltaCatalog"

@@ -1,0 +1,189 @@
+% =========================================================================
+%  Cuerpo de la subsección METODOLOGÍA correspondiente al objetivo 1
+%  ("Diseñar la infraestructura para captura y procesamiento de datos de
+%   video... en forma de stream desde múltiples fuentes").
+%
+%  Insertar dentro de \subsection{objetivo 1} en tesis_Diego.tex (línea 443):
+%       \input{arquitectura/latex/obj1_metodologia}
+%
+%  Asume que ya están cargados en el preámbulo: graphicx, multirow, array,
+%  caption, hyperref, babel (spanish). NO requiere paquetes adicionales.
+%
+%  Figuras: arquitectura/diagramas/*.png
+%  Tablas:  arquitectura/tablas/*.csv  (los CSV son material de respaldo;
+%           las tablas se redactan a continuación con tabular estándar).
+% =========================================================================
+
+La infraestructura desarrollada para satisfacer el primer objetivo específico se concibió como un \emph{pipeline} de procesamiento por flujos siguiendo un esquema de tipo Kappa: una única ruta de datos en la que la información cruda recolectada por las fuentes se transporta, procesa y persiste de forma continua, sin distinguir una capa batch separada. Esta elección es consistente con el marco teórico expuesto en la sección previa sobre procesamiento de flujos de datos en tiempo real, en la que se argumenta que un modelo unificado reduce la duplicación lógica y facilita la observabilidad del sistema. El diseño desacopla a los productores de los consumidores mediante una cola distribuida persistente y permite escalar horizontalmente cada componente de manera independiente.
+
+\subsubsection*{Vista lógica por capas}
+
+La arquitectura se organiza en cinco capas funcionales (captura, transporte, procesamiento, persistencia y consulta), apoyadas en una banda transversal de observabilidad. La Figura~\ref{fig:obj1_arq_general} resume las relaciones entre componentes y la Tabla~\ref{tab:obj1_servicios} enumera los nueve servicios que materializan estas capas como contenedores aislados.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{arquitectura/diagramas/fig_arquitectura_general.png}
+\caption{Vista lógica de la infraestructura: captura, transporte, procesamiento, persistencia, consulta y observabilidad.}
+\label{fig:obj1_arq_general}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Servicios contenedorizados que componen la infraestructura (definidos en \texttt{docker-compose.yml}).}
+\label{tab:obj1_servicios}
+\small
+\begin{tabular}{p{2.4cm}p{4.6cm}p{2.6cm}p{4.2cm}}
+\hline
+\textbf{Servicio} & \textbf{Imagen} & \textbf{Puertos} & \textbf{Propósito} \\
+\hline
+zookeeper      & confluentinc/cp-zookeeper:latest & 22181:2181        & Coordinación de metadatos del broker. \\
+kafka          & confluentinc/cp-kafka:latest     & 9092, 29092       & Broker de mensajería (topic \texttt{plate-events}). \\
+producer       & build (Python 3.11-slim)         & ---               & Generador sintético de eventos, escalable. \\
+consumer       & build (bitnami/spark:3.5.0)      & 4040 (dinámico)   & Aplicación Spark Streaming, escalable. \\
+api            & build (bitnami/spark:3.5.0)      & 8000:8000         & FastAPI/uvicorn para consulta de Delta. \\
+thrift-server  & bitnami/spark:3.5.0              & 10001:10001       & HiveServer2 para acceso SQL externo. \\
+loki           & grafana/loki:2.9.7               & 3100:3100         & Agregador centralizado de logs. \\
+promtail       & grafana/promtail:latest          & ---               & Agente recolector de logs. \\
+grafana        & grafana/grafana:latest           & 3000:3000         & Panel de visualización de logs y métricas. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Capa de captura: productor sintético}
+
+La capa de captura emula múltiples fuentes simultáneas mediante un generador de eventos sintéticos de reconocimiento de placas, implementado en Python sobre el cliente \texttt{kafka-python}. La elección de un generador sintético, en lugar de fuentes reales, obedece al alcance metodológico de esta tesis: aislar la capacidad de la infraestructura de procesamiento de cualquier variabilidad introducida por la captura física o los modelos de visión por computadora. Cada instancia de productor recibe una fracción equitativa de la tasa total objetivo y produce eventos a esa tasa durante la ventana de medición. La Tabla~\ref{tab:obj1_producer} documenta los parámetros del cliente Kafka, tomados directamente de \texttt{src/producer/main.py}.
+
+\begin{table}[h]
+\centering
+\caption{Parámetros del productor Kafka (configuración optimizada).}
+\label{tab:obj1_producer}
+\small
+\begin{tabular}{p{4.2cm}p{4.0cm}p{6.5cm}}
+\hline
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Función} \\
+\hline
+bootstrap\_servers       & kafka:29092          & Endpoint del broker en la red Docker interna. \\
+value\_serializer        & json.dumps + UTF-8   & Serialización del evento PlateEvent. \\
+key\_serializer          & str.encode           & Clave por número de placa; distribuye por hash. \\
+batch\_size              & 131\,072 (128 KB)    & Lote grande para reducir round-trips al broker. \\
+linger\_ms               & 20                   & Espera para acumular registros en un mismo lote. \\
+buffer\_memory           & 67\,108\,864 (64 MB) & Memoria del productor para encolar localmente. \\
+compression\_type        & lz4                  & Menor latencia de compresión que snappy. \\
+request\_timeout\_ms     & 30\,000              & Tiempo máximo de respuesta del broker. \\
+retry\_backoff\_ms       & 500                  & Espera entre reintentos por error transitorio. \\
+max\_block\_ms           & 60\,000              & Bloqueo máximo cuando el buffer está lleno. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Capa de transporte: Apache Kafka}
+
+El transporte de mensajes se realiza mediante Apache Kafka, desplegado como un broker único acompañado por un nodo Zookeeper para la coordinación de metadatos. La topología se diseñó deliberadamente como \emph{single-node} para acotar el alcance del estudio a la dinámica producto-consumidor sin introducir variabilidad asociada al particionamiento entre brokers o a la replicación. El topic \texttt{plate-events} se crea automáticamente con tres particiones (parámetro \texttt{KAFKA\_NUM\_PARTITIONS=3}) y factor de replicación uno, lo que constituye el grado máximo de paralelismo posible para los consumidores en este despliegue. Los detalles relevantes se reportan en la Tabla~\ref{tab:obj1_kafka}.
+
+\begin{table}[h]
+\centering
+\caption{Configuración del broker Kafka.}
+\label{tab:obj1_kafka}
+\small
+\begin{tabular}{p{4.4cm}p{4.8cm}p{5.6cm}}
+\hline
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Justificación} \\
+\hline
+KAFKA\_BROKER\_ID                            & 1                          & Identificador del broker. \\
+KAFKA\_NUM\_PARTITIONS                       & 3                          & Particiones por defecto en topics nuevos. \\
+KAFKA\_OFFSETS\_TOPIC\_REPLICATION\_FACTOR   & 1                          & Replicación mínima en single-node. \\
+KAFKA\_ZOOKEEPER\_CONNECT                    & zookeeper:2181             & Conexión al servicio de coordinación. \\
+Listeners                                    & kafka:29092, localhost:9092 & Acceso intra-Docker y desde el host. \\
+Topic                                        & plate-events               & Topic único de eventos en este experimento. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Capa de procesamiento: Apache Spark Structured Streaming}
+
+El motor de procesamiento es Apache Spark 3.5.0 ejecutado en modo \emph{local[*]} dentro de cada contenedor consumer. El programa Python instancia una sola \texttt{SparkSession} y arranca cuatro \emph{queries} de \texttt{Structured Streaming} en paralelo, cada una con su propia política de \emph{trigger} y de salida, según ilustra la Figura~\ref{fig:obj1_streams}. La descomposición en cuatro \emph{queries} obedece al principio de separar las responsabilidades por requisitos de latencia y por modo de salida: la persistencia bruta admite un \emph{trigger} más largo (10 segundos) para optimizar el tamaño de los archivos Delta, mientras que la detección de eventos sospechosos y las agregaciones por ventana operan con \emph{triggers} más cortos (5 segundos). El parámetro \texttt{maxOffsetsPerTrigger} se ajusta de forma inversamente proporcional al número de consumidores activos (\texttt{500000 / TOTAL\_CONSUMERS}), de modo que la carga total ingerida por el sistema permanece acotada cuando se escala el número de instancias del consumidor.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{arquitectura/diagramas/fig_streams_spark.png}
+\caption{Las cuatro \emph{queries} de \texttt{Structured Streaming} que conforman el consumidor.}
+\label{fig:obj1_streams}
+\end{figure}
+
+La Tabla~\ref{tab:obj1_spark} consolida la configuración de la \texttt{SparkSession} y de cada uno de los cuatro \emph{streams}.
+
+\begin{table}[h]
+\centering
+\caption{Configuración de la \texttt{SparkSession} y de los cuatro \emph{streams} (extraída de \texttt{src/consumer/spark\_processor.py}).}
+\label{tab:obj1_spark}
+\small
+\begin{tabular}{p{2.6cm}p{4.4cm}p{4.0cm}p{4.0cm}}
+\hline
+\textbf{Ámbito} & \textbf{Parámetro} & \textbf{Valor} & \textbf{Función} \\
+\hline
+SparkSession & spark.master                    & local[*]                              & Todos los núcleos del host. \\
+SparkSession & spark.executor.memory           & 4 GB                                  & Memoria por executor. \\
+SparkSession & spark.driver.memory             & 4 GB                                  & Memoria del driver Spark. \\
+SparkSession & spark.sql.shuffle.partitions    & max(núcleos $\times$ 4, 16)           & Particiones de shuffle dinámicas. \\
+SparkSession & spark.streaming.backpressure    & true                                  & Adaptación automática del ingreso. \\
+SparkSession & spark.serializer                & KryoSerializer                        & Serializador binario rápido. \\
+Lectura      & maxOffsetsPerTrigger            & 500\,000 / TOTAL\_CONSUMERS           & Backpressure inversa al escalado. \\
+Lectura      & kafka.fetch.min.bytes           & 1\,048\,576                           & Tamaño mínimo de fetch (1 MB). \\
+Lectura      & kafka.max.partition.fetch.bytes & 20\,971\,520                          & Tamaño máximo por partición (20 MB). \\
+Lectura      & startingOffsets                 & earliest                              & Procesa desde el inicio del topic. \\
+Stream 1     & trigger / modo                  & 10 s / append                         & Persiste todos los eventos en Delta. \\
+Stream 2     & filter / trigger                & confidence $<$ 0.7 / 5 s              & Detección de eventos sospechosos. \\
+Stream 3     & window / watermark / trigger    & 30 s/10 s / 1 min / 5 s               & Estadísticas por cámara, modo complete. \\
+Stream 4     & window / trigger                & 5 s / 5 s                             & Métricas en consola para monitorización. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Capa de persistencia: Delta Lake}
+
+La salida persistente de los \emph{streams} 1, 2 y 3 se almacena en formato Delta Lake (sobre Parquet con un log transaccional auxiliar), bajo las rutas \texttt{/tmp/processed/raw\_events}, \texttt{/tmp/processed/suspicious\_events} y \texttt{/tmp/processed/statistics}, respectivamente. La elección de Delta Lake aporta tres propiedades relevantes para el experimento: garantías ACID en escrituras concurrentes desde múltiples consumidores, evolución de esquema controlada (\texttt{mergeSchema}, \texttt{overwriteSchema}) y compactación incremental que evita la proliferación de archivos pequeños cuando el \emph{trigger} es corto. El \emph{checkpointing} de Spark se mantiene en \texttt{/tmp/checkpoint/\{raw,suspicious,stats\}} y se limpia al inicio de cada ejecución para evitar conflictos de esquema entre experimentos sucesivos.
+
+\subsubsection*{Capa de consulta y de observabilidad}
+
+El acceso a los datos persistidos se ofrece por dos vías complementarias. El servicio \texttt{api} expone una interfaz REST sobre FastAPI/uvicorn en el puerto 8000, con endpoints programáticos para eventos recientes, eventos sospechosos y series estadísticas por ventana. En paralelo, el servicio \texttt{thrift-server} ejecuta un HiveServer2 sobre Spark (puerto 10001) que permite el acceso vía SQL desde herramientas externas, facilitando la integración con clientes de análisis exploratorio. La observabilidad del despliegue se delega a una pila estándar de tres componentes: \texttt{promtail} actúa como agente recolector de logs de los contenedores y los envía a \texttt{loki} (puerto 3100); \texttt{grafana} (puerto 3000) consulta a \texttt{loki} como \emph{datasource} y publica los paneles de monitorización. Esta separación entre las capas de procesamiento, consulta y observabilidad mantiene cada responsabilidad aislada y reduce el acoplamiento del sistema.
+
+\subsubsection*{Modelo de datos}
+
+Cada evento manipulado por la infraestructura se representa mediante el \texttt{dataclass} \texttt{PlateEvent}, definido en \texttt{src/models/plate\_event.py}. El esquema contiene seis campos con dominios acotados (Tabla~\ref{tab:obj1_schema}); la latitud y la longitud se restringen al rectángulo geográfico continental del Ecuador y el identificador de cámara toma valores en el conjunto \texttt{CAM\_001..CAM\_100}, lo que permite emular un parque acotado de fuentes. La Figura~\ref{fig:obj1_modelo_datos} traza el ciclo del evento desde su instanciación en Python hasta su materialización en una tabla Delta con esquema tipado a través de un \texttt{StructType} reconstruido en el consumidor.
+
+\begin{table}[h]
+\centering
+\caption{Esquema del evento \texttt{PlateEvent}.}
+\label{tab:obj1_schema}
+\small
+\begin{tabular}{p{2.4cm}p{2.4cm}p{4.6cm}p{2.4cm}p{2.6cm}}
+\hline
+\textbf{Campo} & \textbf{Tipo} & \textbf{Dominio} & \textbf{Ejemplo} & \textbf{Uso} \\
+\hline
+plate\_number & string           & AAA-0000 a ZZZ-9999      & ABC-1234       & Clave Kafka. \\
+timestamp     & datetime ISO     & Instante de captura       & 2026-03-01T17:28:12 & Watermark. \\
+confidence    & float            & $[0.75, 1.00]$           & 0.83           & Filtro de sospechosos. \\
+latitude      & float            & $[-4.5, 1.5]$            & $-0.18$        & Coordenada de la cámara. \\
+longitude     & float            & $[-81.0, -75.0]$         & $-78.47$       & Coordenada de la cámara. \\
+camera\_id    & string           & CAM\_001 a CAM\_100      & CAM\_042       & Clave de agregación. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{arquitectura/diagramas/fig_modelo_datos.png}
+\caption{Modelo de datos: del \texttt{dataclass} Python al esquema Delta vía serialización JSON.}
+\label{fig:obj1_modelo_datos}
+\end{figure}
+
+\subsubsection*{Vista de despliegue}
+
+Cada componente lógico se materializa como un contenedor independiente orquestado por \texttt{docker-compose} (Figura~\ref{fig:obj1_despliegue}). La persistencia de estado relevante entre ejecuciones se garantiza por medio de volúmenes \emph{bind-mount} hacia el directorio \texttt{data/} del host: los datos de Kafka y Zookeeper, los resultados de las pruebas, las tablas Delta procesadas y los \emph{state stores} de Spark conservan su contenido entre arranques. Los servicios se comunican por una red \emph{bridge} interna; cada contenedor resuelve a los demás por su nombre lógico, sin depender de direcciones IP fijas. Esta organización permite escalar de forma declarativa los servicios \texttt{producer} y \texttt{consumer} mediante la directiva \texttt{--scale} de \texttt{docker-compose}, lo que constituye la base de los experimentos descritos en la Sección~\ref{sec:experimentos}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{arquitectura/diagramas/fig_despliegue_docker.png}
+\caption{Vista de despliegue: servicios \texttt{docker-compose}, puertos publicados y volúmenes \emph{bind-mount}.}
+\label{fig:obj1_despliegue}
+\end{figure}

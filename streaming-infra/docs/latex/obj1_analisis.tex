@@ -1,0 +1,32 @@
+% =========================================================================
+%  Subsección de ANÁLISIS Y DISCUSIÓN para el primer objetivo específico
+%  (Diseño de la infraestructura de captura y procesamiento de datos en
+%   forma de stream desde múltiples fuentes).
+%
+%  Insertar dentro de \section{ANÁLISIS Y DISCUSIÓN} en tesis_Diego.tex
+%  (línea 448) con:
+%       \input{output/latex/obj1_analisis}
+%
+%  Las cifras citadas provienen de output/data/comparison_b_vs_c.csv y
+%  output/data/summary_obj1.csv.
+% =========================================================================
+
+\subsection{Análisis del objetivo 1: comportamiento del sistema bajo carga creciente}
+\label{sub:analisis_obj1}
+
+A partir de los resultados presentados en la subsección~\ref{sub:resultados_obj1} se desprenden cuatro hallazgos sobre el comportamiento de la infraestructura propuesta y el lugar donde reside el cuello de botella. Estos hallazgos se interpretan a continuación a la luz del modelo de procesamiento por flujos descrito en la METODOLOGÍA.
+
+\subsubsection*{Régimen no saturado: equivalencia entre configuraciones}
+Para tasas inferiores o iguales a 25\,000 eventos por segundo las tres configuraciones evaluadas (uno, dos y tres consumidores) exhiben un throughput sostenido prácticamente idéntico al objetivo, con tasa de éxito del 100\% y lag despreciable. Esta equivalencia indica que en este régimen ni los productores ni la cola de mensajes saturan al broker y, en consecuencia, el escalado horizontal de los consumidores no produce un efecto observable en las métricas reportadas por el productor. La presencia de tres particiones en el topic \texttt{plate-events} garantiza que cada consumidor reciba al menos una partición en las configuraciones de dos y tres consumidores, lo que descarta el reparto degenerado documentado al inicio del estudio (cuando el topic operaba con una única partición y los consumidores adicionales permanecían inactivos).
+
+\subsubsection*{Punto de saturación y throughput máximo sostenible}
+La transición a un régimen saturado se produce entre 25\,000 y 50\,000 eventos por segundo. A 50\,000 eventos por segundo la tasa de éxito cae a un rango de 90{,}43\%--93{,}23\% según la configuración y a 75\,000 eventos por segundo desciende a 70{,}06\%--74{,}17\%. El throughput combinado máximo sostenido por los tres productores se ubica en aproximadamente 52\,000--55\,500 eventos por segundo, sin que el incremento del número de consumidores modifique sustancialmente este límite. La igualdad observada permite descartar al consumidor Spark como cuello de botella en este régimen: si el procesamiento de los consumidores fuera el factor limitante, el throughput percibido por los productores tendría que aumentar al agregar instancias.
+
+\subsubsection*{Kafka como punto de desacoplamiento productor--consumidor}
+El throughput reportado por el productor mide eventos efectivamente aceptados por el broker. Bajo el modelo de cola persistente que ofrece Kafka, los consumidores se desacoplan temporalmente del productor: aunque un consumidor se atrase, no produce contrapresión inmediata sobre el productor mientras el broker disponga de capacidad para aceptar y persistir mensajes. Esto implica que el experimento, en su forma actual, evalúa la capacidad del binomio \emph{productor + broker}, pero no el throughput de extremo a extremo del binomio \emph{productor $\to$ consumidor}. Para hacer observable el efecto del escalado de consumidores sería necesario forzar a los consumidores a actuar como cuello de botella, por ejemplo activando la variable \texttt{HEAVY\_PROCESSING}, de modo que se acumule lag dentro de Kafka y la contrapresión termine alcanzando al productor. Este experimento queda planteado como trabajo adicional dentro de la misma metodología y no contradice los hallazgos del régimen actual.
+
+\subsubsection*{Impacto marginal de la optimización del productor}
+El conjunto de optimizaciones aplicadas al productor (incremento del \texttt{batch\_size} de 16~KB a 128~KB, del \texttt{linger\_ms} de 5 a 20~ms, sustitución de la compresión \texttt{snappy} por \texttt{lz4} y eliminación del \texttt{flush()} sincrónico por segundo) buscaba reducir la sobrecarga por mensaje y maximizar el aprovechamiento del lote enviado al broker. La comparación entre los experimentos B y C en las dos tasas saturadas muestra diferencias entre $-1{,}42\%$ y $+3{,}73\%$, todas inferiores al ruido razonable entre ejecuciones independientes. La conclusión metodológica es directa: el cuello de botella no reside en el código Python del productor ni en la política de batching de la biblioteca cliente, sino en la capacidad del broker Kafka de un solo nodo para aceptar y persistir mensajes en este entorno de prueba. Esta interpretación es consistente con la observación previa de que el throughput máximo es invariante respecto al número de consumidores: la limitación se produce antes de que los eventos lleguen al motor de procesamiento.
+
+\subsubsection*{Implicaciones metodológicas y direcciones de continuación}
+Los hallazgos validan dos decisiones de diseño centrales de la metodología propuesta. En primer lugar, la elección de Kafka como sustrato de desacoplamiento entre la capa de captura y el motor de procesamiento por flujos resulta coherente con el comportamiento observado: el broker absorbe la variabilidad temporal de la generación, la persistencia es estable hasta el punto de saturación y, en el régimen no saturado, las métricas de throughput y tasa de éxito son altamente reproducibles. En segundo lugar, el uso de Spark Structured Streaming en modo \emph{micro-batch} resulta suficiente para sostener tasas del orden de decenas de miles de eventos por segundo sin convertirse en cuello de botella. Como continuación natural se identifican dos extensiones experimentales: (i) repetir la batería con \texttt{HEAVY\_PROCESSING} activo para observar la interacción entre la contrapresión y el escalado de consumidores en presencia de procesamiento costoso; y (ii) reemplazar el broker de un solo nodo por un cluster Kafka con varios brokers y un número de particiones múltiplo del número de consumidores, para verificar si el throughput del sistema escala proporcionalmente al añadir capacidad al broker, tal como sugiere el análisis del régimen saturado.

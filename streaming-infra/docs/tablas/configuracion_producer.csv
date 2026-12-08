@@ -1,0 +1,11 @@
+Parámetro,Valor,Función
+bootstrap_servers,kafka:29092,Endpoint del broker (red interna Docker).
+value_serializer,json.dumps(...).encode('utf-8'),Serialización JSON UTF-8 del evento PlateEvent.
+key_serializer,str.encode,"Clave: número de placa, distribuye eventos entre particiones por hash."
+batch_size,131072 (128 KB),Lote grande para reducir número de round-trips.
+linger_ms,20,Espera de hasta 20 ms para llenar batches antes de enviar.
+buffer_memory,67108864 (64 MB),Memoria local para acumular registros antes de enviarlos.
+compression_type,lz4,Compresión con menor latencia que snappy.
+request_timeout_ms,30000,Tiempo máximo para que el broker responda a una solicitud.
+retry_backoff_ms,500,Espera entre reintentos ante error transitorio.
+max_block_ms,60000,Tiempo máximo de bloqueo si el buffer está lleno.
