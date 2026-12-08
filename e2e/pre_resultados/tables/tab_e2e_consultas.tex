@@ -1,0 +1,27 @@
+% Generado por e2e/build_e2e_outputs.py a partir de los CSV de e2e/results. No editar a mano.
+\begin{table}[htbp]
+\centering
+\small
+\caption[W1--W5 sobre los datos ingeridos]{Tiempo mediano (3 repeticiones tras un calentamiento) de las cargas W1--W5 del Objetivo 3 sobre los datos ingeridos por el prototipo: PostgreSQL indexado y Spark sobre el lago Delta con poda de particiones. Tiempos en milisegundos.}
+\label{tab:e2e_consultas}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Carga} & \textbf{PG (ms)} & \textbf{PG filas} & \textbf{Spark (ms)} & \textbf{Spark filas} \\
+\midrule
+\multicolumn{5}{l}{\textit{Video real (1\,161 filas)}} \\
+\quad W1 conteo por cámara y hora & 0.8 & 16 & 572 & 16 \\
+\quad W2 histograma de velocidad & 0.6 & 1 & 502 & 1 \\
+\quad W3 trayectoria de una placa & 0.3 & 43 & 314 & 43 \\
+\quad W4 misma placa en $<$ 120 s & 2.3 & 716 & 473 & 716 \\
+\quad W5 itemsets (PG self-join / Spark FP-Growth) & 1.2 & 28 & 676 & 100 \\
+\quad W5 control: self-join en Spark & -- & -- & 425 & 28 \\
+\multicolumn{5}{l}{\textit{Replay simulado (8\,016\,000 filas)}} \\
+\quad W1 conteo por cámara y hora & 2\,576.8 & 12\,000 & 1\,294 & 12\,000 \\
+\quad W2 histograma de velocidad & 1\,791.4 & 21 & 841 & 21 \\
+\quad W3 trayectoria de una placa & 0.5 & 197 & 1\,478 & 197 \\
+\quad W4 misma placa en $<$ 120 s & 15\,893.8 & 1\,000 & 2\,324 & 1\,000 \\
+\quad W5 itemsets (PG self-join / Spark FP-Growth) & 221\,759.3 & 100 & 279\,415 & 100 \\
+\quad W5 control: self-join en Spark & -- & -- & 48\,641 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}

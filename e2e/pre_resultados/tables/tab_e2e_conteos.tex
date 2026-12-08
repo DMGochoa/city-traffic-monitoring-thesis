@@ -1,0 +1,31 @@
+% Generado por e2e/build_e2e_outputs.py a partir de los CSV de e2e/results. No editar a mano.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Eventos emitidos frente a escritos por corrida]{Eventos emitidos por el sensor o el replay, confirmados por Kafka, escritos en el lago Delta y cargados en PostgreSQL, con pérdidas y duplicados por corrida.}
+\label{tab:e2e_conteos}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Corrida} & \textbf{Origen} & \textbf{Emitidos} & \textbf{Kafka} & \textbf{Delta} & \textbf{PostgreSQL} & \textbf{Perd.} & \textbf{Dup.} \\
+\midrule
+f2\_fast\_r1 & video real & 27 & 27 & 27 & 27 & 0 & 0 \\
+f4\_rt\_r1 & video real & 27 & 27 & 27 & 27 & 0 & 0 \\
+f4\_rt\_r2 & video real & 27 & 27 & 27 & 27 & 0 & 0 \\
+f4\_rt\_r3 & video real & 27 & 27 & 27 & 27 & 0 & 0 \\
+f5a\_cam1 & video, cámaras simuladas & 27 & 27 & 27 & 27 & 0 & 0 \\
+f5a\_cam2 & video, cámaras simuladas & 54 & 54 & 54 & 54 & 0 & 0 \\
+f5a\_cam4 & video, cámaras simuladas & 108 & 108 & 108 & 108 & 0 & 0 \\
+f5a\_cam6 & video, cámaras simuladas & 162 & 162 & 162 & 162 & 0 & 0 \\
+f5a\_cam8 & video, cámaras simuladas & 216 & 216 & 216 & 216 & 0 & 0 \\
+f5b\_r100 & replay simulado & 6\,000 & 6\,000 & 6\,000 & 6\,000 & 0 & 0 \\
+f5b\_r1000 & replay simulado & 60\,000 & 60\,000 & 60\,000 & 60\,000 & 0 & 0 \\
+f5b\_r5000 & replay simulado & 300\,000 & 300\,000 & 300\,000 & 300\,000 & 0 & 0 \\
+f5b\_r10000 & replay simulado & 600\,000 & 600\,000 & 600\,000 & 600\,000 & 0 & 0 \\
+f5b\_r25000 & replay simulado & 1\,500\,000 & 1\,500\,000 & 1\,500\,000 & 1\,500\,000 & 0 & 0 \\
+f5b\_r50000 & replay simulado & 3\,000\,000 & 3\,000\,000 & 3\,000\,000 & 3\,000\,000 & 0 & 0 \\
+f5b\_r7500\_b & replay simulado & 450\,000 & 450\,000 & 450\,000 & 450\,000 & 0 & 0 \\
+f5b\_r10000\_b & replay simulado & 600\,000 & 600\,000 & 600\,000 & 600\,000 & 0 & 0 \\
+f5b\_r25000\_b & replay simulado & 1\,500\,000 & 1\,500\,000 & 1\,500\,000 & 1\,500\,000 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

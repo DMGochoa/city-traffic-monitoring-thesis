@@ -1,0 +1,74 @@
+# Configuración del prototipo de extremo a extremo.
+# Rutas relativas a la raíz del repositorio Tesis.
+
+paths:
+  weights: runs/plate_train/weights/best.pt      # no versionado
+  video: plate-detection/carros.mp4               # no versionado (idéntico a plate-ocr/data/raw/carros.mp4)
+  ocr_config: plate-ocr/config/config_ocr.yaml    # mismos parámetros del Objetivo 2
+  reviewed: plate-ocr/data/refined/reviewed.csv
+  predictions: plate-ocr/data/refined/predictions.csv
+  tracks: plate-ocr/data/trusted/tracks.csv
+  sim_data: data/sim_pereira                      # histórico simulado del Objetivo 3 (no versionado)
+
+kafka:
+  bootstrap: 127.0.0.1:9092   # no "localhost": evita el intento IPv6 (::1) de ~2 s en Windows
+  topic: plate-events
+  # Sensor de video: prioriza latencia (pocos eventos por cámara).
+  sensor_producer:
+    acks: all
+    enable.idempotence: true
+    linger.ms: 5
+    compression.type: lz4
+  # Replay de F5: perfil C del Objetivo 1 (batch 128 KB, linger 20 ms, lz4).
+  replay_producer:
+    acks: all
+    enable.idempotence: true
+    linger.ms: 20
+    batch.size: 131072
+    compression.type: lz4
+    queue.buffering.max.messages: 2000000
+    queue.buffering.max.kbytes: 2097151
+
+sensor:
+  # Un track se cierra cuando lleva `close_gap_frames` cuadros sin verse. Con
+  # 30 (= track_buffer de bytetrack.yaml a 30 fps) ByteTrack ya no puede revivir
+  # el ID, así que el mejor recorte coincide con el del pipeline por lotes.
+  close_gap_frames: 30
+  ocr_engine: easyocr
+
+# Cámaras del sensor de video. Coordenadas aproximadas en Pereira (ficticias,
+# solo para poblar latitude/longitude). Los IDs 1001+ no chocan con los 500
+# IDs de cámara del histórico simulado.
+cameras:
+  - {id: 1001, lat: 4.8133, lon: -75.6961}
+  - {id: 1002, lat: 4.8087, lon: -75.6905}
+  - {id: 1003, lat: 4.8150, lon: -75.7010}
+  - {id: 1004, lat: 4.8040, lon: -75.6880}
+  - {id: 1005, lat: 4.8195, lon: -75.6930}
+  - {id: 1006, lat: 4.8010, lon: -75.7050}
+  - {id: 1007, lat: 4.8110, lon: -75.6850}
+  - {id: 1008, lat: 4.8170, lon: -75.7080}
+
+f5:
+  # F5a: N sensores de video en paralelo sobre la misma GPU (mismo video,
+  # camera_id distinto, desfase de `stagger_s` entre arranques).
+  vision_cameras: [1, 2, 4, 8]
+  stagger_s: 2.0
+  # F5b: replay del histórico simulado a tasas crecientes (ev/s), `duration_s` cada una.
+  replay_rates: [100, 1000, 5000, 10000, 25000, 50000]
+  replay_duration_s: 60
+  replay_day: "2026-05-07"
+  replay_sample_every: 100   # 1 de cada k eventos se registra con todas sus marcas en el CSV por evento
+
+# Segunda opinión asíncrona con OLMoCR (sección 5.1 del spec).
+# El sensor deriva un recorte si EasyOCR da placa inválida/vacía o confianza < umbral
+# (--so-threshold). El recorte va en base64 por `request_topic` (retención 1 h);
+# el worker llama a OLMoCR y publica la corrección en `correction_topic`.
+second_opinion:
+  request_topic: ocr-second-opinion
+  correction_topic: plate-corrections
+  # LM Studio en otra máquina de la red local del usuario (no se toca plate-ocr/.env).
+  # Puede sobrescribirse con la variable de entorno LMSTUDIO_BASE_URL.
+  lmstudio_base_url: http://100.105.94.89:1234/v1
+  engine: olmocr          # bloque `ocr.olmocr` de plate-ocr/config/config_ocr.yaml (max_tokens 256, timeout 60 s, 2 reintentos)
+  thresholds_sweep: [0.0, 0.3, 0.6, 1.01]   # 1.01 => se derivan todos los recortes (cota superior)

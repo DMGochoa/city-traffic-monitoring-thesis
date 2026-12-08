@@ -1,0 +1,16 @@
+% Generado por e2e/build_e2e_outputs.py a partir de los CSV de e2e/results. No editar a mano.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Latencia en línea según el aplicador]{Latencia en línea (captura a PostgreSQL, ms) sin y con segunda opinión para cada versión del aplicador de correcciones en el lago; corridas sin / con segunda opinión de cada versión, todas con video real en tiempo real. La versión final (v3) no escribe en la tabla principal del lago desde el job de streaming.}
+\label{tab:e2e_segunda_opinion_aplicador}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Aplicador} & \textbf{Corridas} & \textbf{Sin 2.ª op. p50} & \textbf{p95} & \textbf{Con 2.ª op. p50} & \textbf{p95} \\
+\midrule
+v1: MERGE cada 0,5 s en el job & 3 / 4 & 2\,726 & 6\,657 & 3\,914 & 15\,605 \\
+v2: MERGE cada 15 s, pool FAIR & 3 / 3 & 2\,788 & 6\,684 & 3\,282 & 14\,045 \\
+v3: append + plegado por lotes & 3 / 6 & 2\,926 & 6\,815 & 2\,800 & 6\,664 \\
+\bottomrule
+\end{tabular}
+\end{table}

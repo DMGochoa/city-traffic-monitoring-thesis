@@ -1,0 +1,2 @@
+batches_total,batches_lt_1000_rows,median_delta_ms_small,small_gt_3s,small_gt_5s,max_delta_ms_small
+664,473,954.4,20,2,5506.2

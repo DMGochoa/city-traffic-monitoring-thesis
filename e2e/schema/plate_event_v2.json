@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plate_event_v2",
+  "title": "Evento de placa v2 (prototipo de extremo a extremo)",
+  "description": "Evento único que emite el sensor de borde al cerrarse un track (o el replay del histórico simulado). Solo metadatos: la imagen del recorte nunca viaja en este topic (con la segunda opinión activada, el recorte derivado va por el topic aparte ocr-second-opinion; ver README §6bis y §7.12). Clave Kafka = camera_id. Spark añade ingest_ts, kafka_ts, lake_commit_ts, batch_id y year/month/day/hour (de capture_ts, UTC).",
+  "type": "object",
+  "required": ["event_id", "run_id", "source", "camera_id", "plate", "plate_valid", "capture_ts", "emit_ts"],
+  "properties": {
+    "event_id":       {"type": "string", "description": "UUID4 generado por el sensor"},
+    "run_id":         {"type": "string", "description": "Identificador de la corrida (añadido respecto al spec para contar por corrida)"},
+    "source":         {"type": "string", "enum": ["video", "sim_replay"], "description": "Origen del evento (añadido respecto al spec: separa video real de replay simulado)"},
+    "camera_id":      {"type": "integer"},
+    "track_id":       {"type": ["integer", "null"], "description": "ID de ByteTrack (null en replay)"},
+    "plate":          {"type": "string", "description": "Placa colombiana normalizada ABC123, o '' si el OCR no produjo una placa viable"},
+    "plate_valid":    {"type": "boolean", "description": "utils.is_valid_plate(plate)"},
+    "ocr_engine":     {"type": ["string", "null"]},
+    "ocr_confidence": {"type": ["number", "null"]},
+    "det_confidence": {"type": ["number", "null"], "description": "conf de YOLO del mejor recorte"},
+    "bbox":           {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "x1,y1,x2,y2 del mejor recorte (con padding)"},
+    "capture_ts":     {"type": "string", "format": "date-time", "description": "UTC, tiempo del cuadro del mejor recorte (en replay: timestamp del histórico simulado)"},
+    "emit_ts":        {"type": "string", "format": "date-time", "description": "UTC, justo antes de producer.produce"},
+    "latitude":       {"type": ["number", "null"]},
+    "longitude":      {"type": ["number", "null"]},
+    "vehicle_id":     {"type": ["integer", "null"], "description": "Solo replay (histórico del Objetivo 3)"},
+    "node_id":        {"type": ["integer", "null"], "description": "Solo replay"},
+    "edge_id":        {"type": ["string", "null"], "description": "Solo replay"},
+    "speed_kmh":      {"type": ["number", "null"], "description": "Solo replay; el sensor de video no mide velocidad"},
+    "vehicle_type":   {"type": ["string", "null"], "description": "Solo replay"},
+    "vehicle_color":  {"type": ["string", "null"], "description": "Solo replay"},
+    "heading_deg":    {"type": ["number", "null"], "description": "Solo replay"},
+    "so_requested":   {"type": ["boolean", "null"], "description": "Segunda opinión (README §6bis): true si el recorte se derivó a OLMoCR (placa inválida/vacía o ocr_confidence < umbral); false con la segunda opinión desactivada; ausente en el replay"}
+  }
+}

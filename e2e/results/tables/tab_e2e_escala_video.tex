@@ -1,0 +1,20 @@
+% Generado por e2e/build_e2e_outputs.py a partir de los CSV de e2e/results. No editar a mano.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Escala con N cámaras simuladas en una GPU]{Escala del sensor de borde con N cámaras SIMULADAS (el mismo video con camera\_id distinto y desfase de 2 s) compartiendo una GPU. Latencias en milisegundos; fps mínimo entre cámaras.}
+\label{tab:e2e_escala_video}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+\textbf{N} & \textbf{fps} & \textbf{Infer.} & \textbf{Atraso p95} & \textbf{Atraso máx.} & \textbf{OCR p50} & \textbf{Total p50} & \textbf{Total p95} & \textbf{GPU \%} & \textbf{Eventos} & \textbf{Perd./Dup.} \\
+\midrule
+1 & 30.0 & 16.1 & 19 & 354 & 66 & 2\,687 & 5\,936 & 34 & 27 & 0/0 \\
+2 & 30.0 & 17.2 & 22 & 353 & 71 & 3\,022 & 7\,068 & 36 & 54 & 0/0 \\
+4 & 30.0 & 29.8 & 71 & 359 & 159 & 3\,813 & 8\,472 & 68 & 108 & 0/0 \\
+6 & 21.8 & 44.4 & 26\,043 & 26\,183 & 224 & 19\,500 & 33\,358 & 78 & 162 & 0/0 \\
+8 & 17.2 & 56.1 & 50\,502 & 50\,762 & 285 & 33\,653 & 57\,070 & 81 & 216 & 0/0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.95\linewidth}{\footnotesize Atraso: retraso del procesamiento respecto del instante nominal de captura de cada cuadro (no se descartan cuadros). Infer.: tiempo medio de YOLOv8m + ByteTrack por cuadro. GPU \%: uso medio de la GPU durante la corrida (muestras con uso > 0).}
+\end{table}

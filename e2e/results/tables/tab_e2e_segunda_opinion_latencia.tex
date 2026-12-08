@@ -1,0 +1,18 @@
+% Generado por e2e/build_e2e_outputs.py a partir de los CSV de e2e/results. No editar a mano.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Latencia en línea y hasta la corrección]{Latencia en línea (captura a PostgreSQL) y latencia hasta la corrección (captura a corrección aplicada en PostgreSQL) por configuración de la segunda opinión, en milisegundos; OLMoCR: mediana / máximo por recorte (incluye la ida y vuelta a LM Studio en otro equipo de la red local); errores / reintentos de OLMoCR.}
+\label{tab:e2e_segunda_opinion_latencia}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Configuración} & \textbf{En línea p50} & \textbf{p95} & \textbf{Corrección p50} & \textbf{p95} & \textbf{Máx.} & \textbf{OLMoCR (ms)} & \textbf{Err./reint.} \\
+\midrule
+Sin segunda opinión & 2\,926 & 6\,815 & -- & -- & -- & -- & -- \\
+Umbral 0.0 & 2\,713 & 5\,953 & 3\,174 & 5\,570 & 6\,800 & 264 / 1\,005 & 0/0 \\
+Umbral 0.3 & 2\,760 & 6\,350 & 3\,359 & 7\,416 & 13\,964 & 242 / 1\,008 & 0/0 \\
+Umbral 0.6 & 2\,828 & 6\,711 & 3\,157 & 7\,066 & 14\,828 & 251 / 1\,026 & 0/0 \\
+Todos los recortes & 3\,010 & 5\,936 & 3\,357 & 6\,328 & 14\,216 & 236 / 970 & 0/0 \\
+\bottomrule
+\end{tabular}
+\end{table}

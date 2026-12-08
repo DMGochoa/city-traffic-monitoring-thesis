@@ -1,0 +1,7 @@
+scale,check,plate_pseudonym,rows,distinct_cameras
+video,w3_trajectory,P417ee355,43,8
+video,w4_alerts_rows,,716,5
+video,rows_in_scale,,1161,
+replay,w3_trajectory,Pde63bfef,197,197
+replay,w4_alerts_rows,,1000,10
+replay,rows_in_scale,,8016000,

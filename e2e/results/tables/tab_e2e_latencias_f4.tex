@@ -1,0 +1,23 @@
+% Generado por e2e/build_e2e_outputs.py a partir de los CSV de e2e/results. No editar a mano.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Latencia por etapa del prototipo (video real)]{Latencia por etapa del prototipo de extremo a extremo con video real (una cámara, reproducción a 30 fps; 3 corridas, 81 eventos). Valores en milisegundos.}
+\label{tab:e2e_latencias}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Etapa} & \textbf{Mediana} & \textbf{p95} & \textbf{Máx.} \\
+\midrule
+\quad Espera de cierre del track & 1\,349 & 5\,550 & 12\,566 \\
+\quad OCR & 71 & 139 & 146 \\
+Visión total & 1\,421 & 5\,560 & 12\,590 \\
+Envío a Kafka & 16 & 24 & 83 \\
+Mensajería + Spark & 25 & 2\,179 & 3\,333 \\
+Persistencia Delta & 1\,026 & 2\,725 & 3\,653 \\
+Servicio PostgreSQL & 105 & 129 & 147 \\
+\textbf{Total} & \textbf{2\,961} & \textbf{7\,167} & \textbf{14\,820} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.95\linewidth}{\footnotesize La visión incluye la espera hasta que el track se cierra (30 cuadros sin verse) y el tiempo que el vehículo sigue en escena después del mejor cuadro. Las etapas que cruzan del reloj del host al de la VM de Docker se corrigen con el desfase estimado por corrida.}
+\end{table}

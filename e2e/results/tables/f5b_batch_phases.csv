@@ -1,0 +1,2 @@
+batches_gt_20k,median_rows_per_s_read_dedup_delta,median_rows_per_s_jdbc,median_rows_per_s_batch,share_delta_phase
+20,55327.1354564786,57463.60530237704,27690.54485592438,0.5036198081972998

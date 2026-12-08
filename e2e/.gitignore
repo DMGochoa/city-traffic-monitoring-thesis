@@ -1,0 +1,15 @@
+# --- Ley 1581 de 2012: datos personales (placas reales del video) ---
+# Recortes, cuadros y CSV crudos con placas reales NUNCA se versionan.
+# Los CSV crudos completos (events_<run>.csv, sensor_*.csv) quedan locales;
+# se versiona una copia anonimizada (events_<run>_anon.csv) sin placas.
+private/
+results/raw/events_*.csv
+!results/raw/events_*_anon.csv
+results/raw/sensor_*.csv
+results/raw/second_opinion_*.csv
+!results/raw/sensor_runs.csv
+results/raw/pg_export_*.csv
+results/raw/tmp/
+# Binarios pesados (pesos y video viven fuera del control de versiones)
+*.pt
+*.mp4
