@@ -1,0 +1,7 @@
+Campo,Tipo,Dominio,Ejemplo,Uso en el pipeline
+plate_number,string,Formato AAA-0000 a ZZZ-9999 (placa ecuatoriana),ABC-1234,Usado como clave Kafka.
+timestamp,datetime (ISO-8601),Instante de captura del evento,2026-03-01T17:28:12.345,Watermark de Spark para ventanas temporales.
+confidence,float,"Rango [0.75, 1.00]",0.83,Confianza simulada del reconocimiento.
+latitude,float,"Rango [-4.5, 1.5] (Ecuador continental)",-0.18,Coordenada geográfica de la cámara.
+longitude,float,"Rango [-81.0, -75.0] (Ecuador continental)",-78.47,Coordenada geográfica de la cámara.
+camera_id,string,"Formato CAM_NNN, N = 001..100",CAM_042,Identificador de la cámara emisora; clave de agregación.

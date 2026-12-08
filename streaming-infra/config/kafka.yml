@@ -1,0 +1,29 @@
+kafka:
+  bootstrap_servers: "kafka:29092"
+  topic: "plate-events"
+  consumer_group: "plate-processor-group"
+  
+spark:
+  app_name: "PlateEventProcessor"
+  checkpoint_location: "/tmp/checkpoint"
+
+bootstrap_servers:
+  - "kafka:9092"
+
+topics:
+  plate_events: "plate-recognition-events"
+
+producer:
+  batch_size: 16384
+  linger_ms: 1
+  compression_type: "snappy"
+  acks: "all"
+
+# Configuración de simulación
+simulation:
+  rate_per_second: 10  # Eventos por segundo
+  geofence:
+    min_lat: 19.432777  # Ciudad de México aproximadamente
+    max_lat: 19.442777
+    min_lon: -99.133333
+    max_lon: -99.123333

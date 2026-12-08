@@ -6,7 +6,7 @@ Código de la tesis de Maestría (UTP) de Diego Moreno: *metodología para el di
 
 | Objetivo de la tesis | Carpeta | Qué contiene |
 |---|---|---|
-| **1. Infraestructura de streaming** (Kafka → Spark Structured Streaming → Delta Lake) | — | *Pendiente de incorporar* (productores B/C y consumidores). Resultados en el documento de la tesis. |
+| **1. Infraestructura de streaming** (Kafka → Spark Structured Streaming → Delta Lake) | [`streaming-infra/`](streaming-infra) | Productores (configuraciones B y C), consumidores Spark, API, `docker-compose`, orquestación del barrido, resultados crudos y programas que generan tablas y figuras. Ver su README. |
 | **2. Detección de placas** (YOLOv8m) | [`plate-detection/`](plate-detection) | Entrenamiento (`main.py`), evaluación (`evaluate.py`), prueba en video y scripts de figuras. Config en `config/config_plate.yaml`. |
 | | [`runs/`](runs) | Métricas y curvas del entrenamiento `plate_train` y evaluaciones en val/test (sin pesos). |
 | | [`deteccion_doc/`](deteccion_doc) | Informe del experimento de detección (md/tex + figuras). |
@@ -17,8 +17,9 @@ Código de la tesis de Maestría (UTP) de Diego Moreno: *metodología para el di
 | | [`analytics_results/`](analytics_results) | Tablas, figuras y reporte de resultados del benchmark. |
 | | [`specs/`](specs) | Especificaciones de la simulación y del benchmark. |
 | Prototipo inicial (2024) | [`plate-recognition/`](plate-recognition) | Primer pipeline detección + SORT + lectura de placas (incluye `sort/` de A. Bewley, licencia GPL-3.0). |
+| Prototipo de sensor (2025) | [`plate-sensor-prototype/`](plate-sensor-prototype) | Segunda iteración: YOLOv8 vehículos + placas, DeepSORT y Tesseract sobre video (sin pesos ni videos). |
 
-Infraestructura de apoyo: `docker-compose.yml` (PostgreSQL 16 y cluster Spark para el benchmark) y `requirements.txt`.
+Infraestructura de apoyo: `docker-compose.yml` (PostgreSQL 16 y cluster Spark para el benchmark) y `requirements.txt`. El Objetivo 1 tiene su propio `streaming-infra/docker-compose.yml` (Kafka, Spark Streaming, API y observabilidad).
 
 ## Lo que NO está en el repositorio
 

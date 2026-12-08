@@ -1,0 +1,9 @@
+Variable,Valor,Comentario
+Productores,3 (fijo),Tres instancias del contenedor producer escaladas con docker-compose; el rate total se reparte equitativamente.
+Consumidores,"1, 2, 3",Tres configuraciones; las particiones del topic se rebalancean entre consumidores del mismo group.id.
+Tasas objetivo (ev/s),"1, 10, 100, 500, 1 000, 5 000, 10 000, 20 000, 25 000, 50 000, 75 000",Barrido geométrico de 11 puntos definido en RATES_TO_TEST.
+Duración por tasa,60 s,Constante TEST_DURATION en src/producer/main.py.
+Experimento B (baseline),"batch_size=16 KB, linger_ms=5, snappy, flush() por segundo",Configuración inicial del productor previa a optimización.
+Experimento C (optimizado),"batch_size=128 KB, linger_ms=20, lz4, sin flush() en el bucle",Configuración aplicada en la versión actual de src/producer/main.py.
+Variables medidas,"throughput, success_rate, lag, CPU, memoria, batch_avg/min/max_time",Recolectadas por producer en CSVs bajo data/results/.
+Identificador,EXPERIMENT_ID (uuid corto),Permite trazabilidad de cada ejecución y consolidación posterior.

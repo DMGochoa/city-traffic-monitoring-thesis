@@ -1,0 +1,3 @@
+# Datos de ejecución (volúmenes de Kafka, Zookeeper, Spark, Grafana, Loki y resultados en curso)
+data/
+.env

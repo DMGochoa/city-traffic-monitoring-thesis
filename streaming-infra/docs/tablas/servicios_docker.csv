@@ -1,0 +1,10 @@
+Servicio,Imagen,Puertos (host:contenedor),Propósito
+zookeeper,confluentinc/cp-zookeeper:latest,22181:2181,Coordinación de metadatos del broker Kafka.
+kafka,confluentinc/cp-kafka:latest,"9092:9092, 29092:29092","Broker de mensajería; aloja el topic plate-events (3 particiones, replicación 1)."
+producer,build: docker/producer.Dockerfile,—,Genera eventos sintéticos PlateEvent y los publica en Kafka. Escalable.
+consumer,build: docker/consumer.Dockerfile (sobre bitnami/spark:3.5.0),4040 (dinámico),Aplicación Spark Structured Streaming con cuatro queries paralelas. Escalable.
+api,build: docker/api.Dockerfile (sobre bitnami/spark:3.5.0),8000:8000,Servicio FastAPI/uvicorn para consulta de los datos procesados (lectura sobre Delta).
+thrift-server,bitnami/spark:3.5.0,10001:10001,HiveServer2/Thrift para acceso SQL externo al catálogo Delta.
+loki,grafana/loki:2.9.7,3100:3100,Agregador de logs estructurados de los contenedores.
+promtail,grafana/promtail:latest,—,Agente recolector que envía logs locales al servicio Loki.
+grafana,grafana/grafana:latest,3000:3000,Panel de visualización de logs y métricas (datasource: Loki).

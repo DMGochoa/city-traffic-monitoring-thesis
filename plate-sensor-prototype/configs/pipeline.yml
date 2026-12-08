@@ -1,0 +1,18 @@
+# Configuración del pipeline de simulación del sensor
+root_dir: .
+video_input: data/raw/20250228_162116.mp4
+output_video: data/results/sensor_sim_output.mp4
+output_data_dir: data/processed/sensor_results
+vehicle_model: models/yolo/yolov8l.pt
+plate_model: models/yolo/license_plate_detector2/weights/best.pt
+enable_ocr: true
+ocr_mode: auto         # basic | segmented | auto
+skip_frames: 2          # Saltar N frames entre procesados (1 = procesa 1 y salta 1)
+resize_width: 640
+resize_height: 640
+print_every: 50         # Frecuencia de logs de progreso
+clip_bboxes: true       # Recortar BBoxes a los límites del frame
+max_frames: null        # Limitar número de frames procesados (null = todos)
+defer_video: true       # Generar video en segunda pasada
+save_frame_images: false
+strict_plate_pattern: true

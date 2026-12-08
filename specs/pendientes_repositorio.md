@@ -125,8 +125,8 @@ uso del conjunto de Roboflow *License Plate Recognition* v4.
 
 ## Checklist
 
-- [ ] 1. Código del Objetivo 1 en `streaming-infra/` (o resultados + declaración honesta).
-- [ ] 2. `revision-paper-poda` fusionada en `main`; decisión sobre `multi_runs_big`.
+- [x] 1. Código del Objetivo 1 en `streaming-infra/` (recuperado de `ProcessingModule`; los 4 CSV se regeneran idénticos desde `results/raw/`). Falta: correr de nuevo el criterio de aceptación con `PRODUCER_PROFILE`.
+- [~] 2. `revision-paper-poda` ya está en `main` (ambas ramas apuntan al mismo commit); falta decidir sobre `multi_runs_big`.
 - [ ] 3. Programas de figuras en `thesis_figures/` con rutas relativas.
 - [ ] 4. *Release* con `best.pt` o README corregido.
 - [ ] 5. Licencia.

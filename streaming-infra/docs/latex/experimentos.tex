@@ -1,0 +1,92 @@
+% =========================================================================
+%  Cuerpo de la sección EXPERIMENTOS (línea 446 en tesis_Diego.tex).
+%
+%  Insertar inmediatamente después de \section{EXPERIMENTOS} con:
+%       \input{arquitectura/latex/experimentos}
+%
+%  Asume cargados: graphicx, multirow, array, caption, hyperref, babel.
+%  La etiqueta \label{sec:experimentos} de esta sección se referencia desde
+%  obj1_metodologia.tex; conservarla incluso si se renombra la sección.
+% =========================================================================
+
+\label{sec:experimentos}
+
+Los experimentos descritos en esta sección instrumentan la infraestructura presentada en la subsección del objetivo 1 dentro de METODOLOGÍA para caracterizar de manera cuantitativa el comportamiento del sistema bajo carga creciente. El objetivo no es ajustar parámetros internos sino \emph{medir}: identificar el régimen en el que la infraestructura sostiene la tasa solicitada con tasa de éxito completa, localizar el punto en que esa garantía se quiebra y determinar qué componente concentra la limitación. El diseño asume como variable de control el número de instancias del consumidor, ya que esta es la dimensión natural de escalado horizontal en una arquitectura por flujos.
+
+\subsection{Diseño experimental}
+
+Se planteó un barrido factorial con tres dimensiones: el número de consumidores Spark (uno, dos o tres), la tasa total de eventos generada por los tres productores agregados (once valores que cubren más de cuatro órdenes de magnitud), y la configuración del cliente productor de Kafka (dos variantes, etiquetadas como experimento B y experimento C). La Figura~\ref{fig:exp_diseno} resume el barrido completo y la Tabla~\ref{tab:exp_matriz} documenta los valores precisos de cada variable.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{arquitectura/diagramas/fig_diseno_experimento.png}
+\caption{Diseño experimental: barrido factorial de tres productores fijos contra $\{1, 2, 3\}$ consumidores, once tasas objetivo y dos configuraciones del productor.}
+\label{fig:exp_diseno}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Variables y valores del diseño experimental.}
+\label{tab:exp_matriz}
+\small
+\begin{tabular}{p{3.6cm}p{5.6cm}p{5.8cm}}
+\hline
+\textbf{Variable} & \textbf{Valor} & \textbf{Comentario} \\
+\hline
+Productores               & 3 (fijo)                                                        & \texttt{NUM\_PRODUCERS=3}; la tasa total se reparte equitativamente entre las instancias. \\
+Consumidores              & 1, 2, 3                                                         & Particiones del topic rebalanceadas en el mismo \texttt{group.id}. \\
+Tasas objetivo (ev/s)     & 1, 10, 100, 500, 1\,000, 5\,000, 10\,000, 20\,000, 25\,000, 50\,000, 75\,000 & Barrido geométrico de 11 valores definido en \texttt{RATES\_TO\_TEST}. \\
+Duración por tasa         & 60 s                                                            & Constante \texttt{TEST\_DURATION}. \\
+Configuración B           & batch=16 KB, linger=5 ms, snappy, \texttt{flush()} por segundo  & Configuración inicial del productor. \\
+Configuración C           & batch=128 KB, linger=20 ms, lz4, sin \texttt{flush()} bloqueante & Configuración optimizada. \\
+Identificador             & \texttt{EXPERIMENT\_ID} (uuid corto)                            & Garantiza trazabilidad por corrida. \\
+\hline
+\end{tabular}
+\end{table}
+
+El cardinal del diseño es $3 \times 11 \times 2 = 66$ corridas independientes, con 60 segundos de medición efectiva por corrida; el tiempo experimental neto suma aproximadamente 66 minutos por experimento, sin contar las pausas de calentamiento y limpieza entre tasas que añaden el script de orquestación.
+
+\subsection{Variables de respuesta y métricas}
+
+La instrumentación se concentra en el productor, que es el componente que observa directamente la respuesta del sistema en términos de capacidad sostenida. En cada corrida se recolectan las siguientes variables, con resolución temporal de un segundo:
+
+\begin{itemize}
+\item \textbf{Throughput} (eventos/s efectivamente aceptados por el broker, integrados sobre los 60 segundos).
+\item \textbf{Tasa de éxito} (proporción de eventos enviados respecto de los esperados según la tasa objetivo y la duración).
+\item \textbf{Lag} (número absoluto de eventos no enviados al cierre de la ventana de medición).
+\item \textbf{Uso de recursos del productor}: \texttt{cpu\_percent}, \texttt{memory\_percent}, \texttt{memory\_used\_mb}.
+\item \textbf{Estadísticas de \emph{batch}}: \texttt{batch\_count}, tiempos promedio, mínimo y máximo de envío de cada lote.
+\end{itemize}
+
+Las series segundo a segundo se acumulan en \texttt{data/results/detailed\_metrics.csv} y los resúmenes por tasa en \texttt{data/results/performance\_results\_producer\_\{1,2,3\}.csv}, junto con un archivo consolidado \texttt{performance\_results.csv} mantenido por la instancia uno del productor. En el consumidor se registra adicionalmente un archivo \texttt{consumer\_metrics.csv} producido por un \texttt{StreamingQueryListener} que captura \texttt{numInputRows}, \texttt{inputRowsPerSecond} y \texttt{processedRowsPerSecond} por cada \emph{batch} de Spark, lo que permite correlacionar la dinámica vista por el productor con la del consumidor cuando se requiera.
+
+\subsection{Hipótesis experimentales}
+
+El diseño se orienta a contrastar tres hipótesis derivadas del modelo de referencia.
+
+\begin{itemize}
+\item \textbf{H1} --- Mientras el broker disponga de capacidad para aceptar y persistir los mensajes, el escalado del número de consumidores no modifica el throughput percibido por el productor; Kafka actúa como punto de desacoplamiento.
+\item \textbf{H2} --- En régimen saturado, el cuello de botella reside en el broker Kafka \emph{single-node} y no en el motor de procesamiento ni en el cliente Python. En consecuencia, el throughput máximo es aproximadamente invariante respecto del número de consumidores.
+\item \textbf{H3} --- Las optimizaciones aplicadas al cliente productor (lotes más grandes, mayor \emph{linger}, compresión más liviana y supresión del \texttt{flush()} sincrónico) producen un efecto marginal --- inferior al cinco por ciento --- en régimen saturado, lo cual confirmaría que el código Python del productor no es el factor limitante.
+\end{itemize}
+
+Estas hipótesis se contrastan a partir de las métricas descritas y conducen al análisis de los resultados que se presenta más adelante (subsección de análisis del objetivo 1).
+
+\subsection{Procedimiento operativo}
+
+La orquestación de las corridas se automatiza mediante el script \texttt{scripts/run\_scaling\_experiments.sh}, que reconstruye las imágenes Docker una sola vez al inicio y luego ejecuta el siguiente ciclo para cada valor del número de consumidores en $\{1, 2, 3\}$: (i)~detiene cualquier instancia previa de los servicios; (ii)~levanta \texttt{zookeeper} y \texttt{kafka}, esperando explícitamente que el \emph{healthcheck} del broker reporte estado saludable; (iii)~arranca tres instancias del servicio \texttt{producer} y $N$ instancias del servicio \texttt{consumer} con la directiva \texttt{--scale}; (iv)~invoca \texttt{python -m src.producer.main} dentro del contenedor productor primario, que recorre internamente el barrido de las once tasas con la duración configurada; (v)~al término, copia los archivos \texttt{performance\_results\_*.csv} y \texttt{detailed\_metrics.csv} a \texttt{data/results/} bajo nombres que identifican la configuración. El script asigna un único \texttt{EXPERIMENT\_ID} por corrida para trazar los resultados sin ambigüedad.
+
+\subsection{Configuraciones del productor: experimentos B y C}
+
+La caracterización se realizó en dos pasadas independientes, idénticas en hardware, broker y configuración del consumidor pero distintas en los parámetros del cliente productor. La pasada B corresponde a la configuración inicial del proyecto: \texttt{batch\_size = 16\,384} bytes, \texttt{linger\_ms = 5}, compresión \texttt{snappy} y una invocación a \texttt{producer.flush()} bloqueante una vez por segundo dentro del bucle principal. La pasada C aplica las optimizaciones que figuran actualmente en \texttt{src/producer/main.py}: \texttt{batch\_size = 131\,072} bytes (128~KB), \texttt{linger\_ms = 20}, compresión \texttt{lz4} y eliminación del \texttt{flush()} en el bucle, delegando la salida al hilo de I/O asíncrono del cliente y manteniendo \texttt{flush()} solo en el cierre del productor. La comparación directa entre ambas pasadas, reportada en la subsección de resultados del objetivo 1, permite cuantificar el efecto de estas optimizaciones de manera aislada del resto del sistema.
+
+\subsection{Hardware y ambiente de ejecución}
+
+% TODO: completar con los datos del host de ejecución
+% (CPU --- modelo y número de núcleos --- memoria RAM total,
+% sistema operativo, versión de Docker y de docker-compose).
+Las corridas se ejecutaron sobre un único host que aloja la totalidad de los contenedores. Las características del hardware utilizado (modelo de CPU, número de núcleos físicos, memoria RAM total y sistema operativo) se documentan en el Apéndice~A.\footnote{Información pendiente de verificación en el host de ejecución.} Las versiones de las imágenes Docker quedan registradas en \texttt{docker-compose.yml} (Kafka y Zookeeper de Confluent en la etiqueta \texttt{latest} al momento de la corrida, Spark \texttt{bitnami/spark:3.5.0}, Loki \texttt{grafana/loki:2.9.7}). Las versiones de las bibliotecas Python figuran en \texttt{requirements.txt}: \texttt{kafka-python 2.0.2}, \texttt{pyspark 3.5.0}, \texttt{delta-spark 3.1.0}.
+
+\subsection{Reproducibilidad}
+
+La reproducibilidad de los experimentos se sustenta en cuatro elementos. Primero, el control de versiones de la totalidad del código fuente (productor, consumidor, API, esquemas, scripts de orquestación, definiciones de Docker y configuraciones de Grafana/Loki). Segundo, la fijación de los parámetros operativos a través de variables de entorno explícitas (\texttt{NUM\_PRODUCERS}, \texttt{TOTAL\_CONSUMERS}, \texttt{TEST\_DURATION}, \texttt{KAFKA\_BOOTSTRAP\_SERVERS}, \texttt{EXPERIMENT\_ID}), de modo que cada corrida queda autodocumentada por su contexto de ejecución. Tercero, la limpieza determinista de \emph{checkpoints} y tablas Delta al inicio del consumidor para evitar arrastres de estado entre corridas sucesivas. Cuarto, el almacenamiento permanente de los resultados crudos en \texttt{data/results/} sin transformación previa, lo que permite repetir cualquier análisis posterior sin depender de cómputos intermedios.

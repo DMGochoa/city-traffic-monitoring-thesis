@@ -1,0 +1,101 @@
+% =========================================================================
+%  Subsección de RESULTADOS para el primer objetivo específico
+%  (Diseño de la infraestructura de captura y procesamiento de datos en
+%   forma de stream desde múltiples fuentes).
+%
+%  Insertar dentro de \section{RESULTADOS} en tesis_Diego.tex (línea 447)
+%  con:
+%       \input{output/latex/obj1_resultados}
+%
+%  Datos generados por scripts/build_obj1_outputs.py a partir de los
+%  experimentos B (baseline) y C (optimizado) ejecutados el 1 de marzo
+%  de 2026.
+% =========================================================================
+
+\subsection{Resultados del objetivo 1: infraestructura de procesamiento por flujos}
+\label{sub:resultados_obj1}
+
+Se evaluó la capacidad sostenida de la arquitectura propuesta (productores Python sobre Apache Kafka, consumidores Apache Spark Structured Streaming y persistencia en Delta Lake) bajo cargas crecientes de eventos sintéticos de reconocimiento de placas. El topic \texttt{plate-events} se configuró con tres particiones para permitir la distribución de la carga entre múltiples consumidores dentro del mismo grupo. Cada configuración utilizó tres productores escalados horizontalmente y se evaluó variando el número de consumidores entre uno, dos y tres. El conjunto de tasas objetivo evaluadas fue \{1, 10, 100, 500, 1\,000, 5\,000, 10\,000, 20\,000, 25\,000, 50\,000, 75\,000\} eventos por segundo, manteniendo cada tasa durante 60 segundos. Se reportan dos series de mediciones: el experimento B, ejecutado con la configuración de partida del productor (\texttt{batch\_size}=16~KB, \texttt{linger\_ms}=5, compresión \texttt{snappy} y \texttt{flush()} sincrónico cada segundo); y el experimento C, ejecutado con el productor optimizado (\texttt{batch\_size}=128~KB, \texttt{linger\_ms}=20, compresión \texttt{lz4} y eliminación del \texttt{flush()} en el bucle principal). Ambos experimentos se ejecutaron sobre el mismo broker Kafka de un solo nodo y bajo idénticas condiciones de hardware.
+
+La Tabla~\ref{tab:obj1_throughput_c} resume el throughput combinado de los tres productores y la tasa de éxito asociada para las tasas objetivo más relevantes en el experimento C. Las tasas inferiores a 25\,000 eventos por segundo se sostienen con una tasa de éxito virtualmente igual al 100\% en las tres configuraciones. La pérdida de eventos comienza a evidenciarse a 50\,000 eventos por segundo y se acentúa a 75\,000, sin que el incremento del número de consumidores produzca un cambio sustancial en el throughput percibido por los productores.
+
+\begin{table}[h]
+\centering
+\caption{Throughput combinado y tasa de éxito por configuración (experimento C, tres productores)}
+\label{tab:obj1_throughput_c}
+\begin{tabular}{rrrrrrr}
+\hline
+\textbf{Tasa objetivo} & \multicolumn{2}{c}{\textbf{1 consumer}} & \multicolumn{2}{c}{\textbf{2 consumers}} & \multicolumn{2}{c}{\textbf{3 consumers}} \\
+\textbf{(ev/s)} & Throughput & Éxito & Throughput & Éxito & Throughput & Éxito \\
+\hline
+1\,000  & 999.87    & 100.00\% & 999.81    & 100.00\% & 999.88    & 100.00\% \\
+10\,000 & 9\,997.88 & 100.00\% & 9\,998.15 & 100.00\% & 9\,998.43 & 100.00\% \\
+25\,000 & 24\,993.50 & 100.00\% & 24\,994.10 & 100.00\% & 24\,993.10 & 100.00\% \\
+50\,000 & 45\,128.07 & 90.43\%  & 45\,216.29 & 91.22\%  & 46\,458.08 & 93.23\%  \\
+75\,000 & 52\,455.11 & 70.06\%  & 53\,176.46 & 71.34\%  & 55\,454.13 & 74.17\%  \\
+\hline
+\end{tabular}
+\end{table}
+
+La Figura~\ref{fig:obj1_throughput} muestra la curva de throughput alcanzado en función de la tasa objetivo, comparada con la línea ideal $y=x$. Hasta 25\,000 eventos por segundo las tres curvas siguen la trayectoria ideal y resultan visualmente indistinguibles entre configuraciones. A partir de 50\,000 eventos por segundo se observa una desviación clara respecto del ideal, lo cual indica que el sistema deja de seguir la tasa solicitada.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{output/figures/fig_throughput_vs_rate.png}
+\caption{Throughput combinado de los tres productores en función de la tasa objetivo. Las tres curvas se solapan hasta 25\,000 eventos por segundo y se separan mínimamente en régimen saturado.}
+\label{fig:obj1_throughput}
+\end{figure}
+
+La Figura~\ref{fig:obj1_success} presenta la tasa de éxito (proporción de eventos efectivamente enviados respecto de los esperados) para cada configuración. La caída de la tasa de éxito coincide en las tres configuraciones, lo que confirma que el límite no depende del número de consumidores en el rango evaluado.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{output/figures/fig_success_rate.png}
+\caption{Tasa de éxito en función de la tasa objetivo. La degradación a partir de 50\,000 eventos por segundo es prácticamente idéntica en las tres configuraciones de consumidores.}
+\label{fig:obj1_success}
+\end{figure}
+
+La Figura~\ref{fig:obj1_lag} reporta el lag, definido como el número de eventos no enviados durante el intervalo de prueba de 60 segundos. Mientras que para tasas inferiores a 50\,000 eventos por segundo el lag es nulo o despreciable, a 75\,000 eventos por segundo se acumulan más de 1{,}1 millones de eventos no enviados en el mismo intervalo, lo que evidencia un punto de operación claramente saturado.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{output/figures/fig_lag_vs_rate.png}
+\caption{Lag acumulado por intervalo de prueba (60 s) en función de la tasa objetivo. Eje vertical con escala simétrica logarítmica.}
+\label{fig:obj1_lag}
+\end{figure}
+
+Para evaluar el efecto de las optimizaciones aplicadas al productor, la Tabla~\ref{tab:obj1_b_vs_c} compara el throughput obtenido en los experimentos B y C en las dos tasas saturadas (50\,000 y 75\,000 eventos por segundo), reportando la diferencia porcentual. La Figura~\ref{fig:obj1_optimizacion} ilustra esta misma comparación de manera gráfica.
+
+\begin{table}[h]
+\centering
+\caption{Comparación del throughput entre el experimento B (productor sin optimizar) y el experimento C (productor optimizado) en tasas saturadas}
+\label{tab:obj1_b_vs_c}
+\begin{tabular}{rcrrr}
+\hline
+\textbf{Tasa (ev/s)} & \textbf{Configuración} & \textbf{Exp.\ B} & \textbf{Exp.\ C} & \textbf{$\Delta$ \%} \\
+\hline
+50\,000 & 3P × 1C & 45\,633.08 & 45\,128.07 & $-1.11$ \\
+50\,000 & 3P × 2C & 44\,635.32 & 45\,216.29 & $+1.30$ \\
+50\,000 & 3P × 3C & 45\,543.22 & 46\,458.08 & $+2.01$ \\
+75\,000 & 3P × 1C & 51\,017.99 & 52\,455.11 & $+2.82$ \\
+75\,000 & 3P × 2C & 53\,942.29 & 53\,176.46 & $-1.42$ \\
+75\,000 & 3P × 3C & 53\,460.69 & 55\,454.13 & $+3.73$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{output/figures/fig_optimizacion_b_vs_c.png}
+\caption{Throughput combinado en tasas saturadas para el experimento B (productor sin optimizar) y C (productor optimizado), por configuración de consumidores.}
+\label{fig:obj1_optimizacion}
+\end{figure}
+
+Como cierre visual de la subsección, la Figura~\ref{fig:obj1_panel} integra en cuatro paneles las métricas anteriores: throughput, tasa de éxito, lag y mejora porcentual entre los dos experimentos.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{output/figures/fig_panel_resumen.png}
+\caption{Resumen consolidado de la infraestructura de procesamiento por flujos: (a) throughput vs.\ tasa objetivo, (b) tasa de éxito, (c) lag acumulado y (d) mejora porcentual del experimento C respecto del B en tasas saturadas.}
+\label{fig:obj1_panel}
+\end{figure}

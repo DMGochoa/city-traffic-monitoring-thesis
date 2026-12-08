@@ -1,0 +1,17 @@
+Ámbito,Parámetro,Valor,Función
+SparkSession,spark.master,local[*],Uso de todos los núcleos disponibles del host.
+SparkSession,spark.executor.memory,4g,Memoria por executor.
+SparkSession,spark.driver.memory,4g,Memoria del driver Spark.
+SparkSession,spark.sql.shuffle.partitions,"max(num_cores × 4, 16)",Particiones de shuffle calculadas dinámicamente.
+SparkSession,spark.jars.packages,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0,Conector Kafka para Structured Streaming.
+SparkSession,spark.sql.extensions,io.delta.sql.DeltaSparkSessionExtension,Habilita el catálogo y operaciones Delta.
+SparkSession,spark.streaming.backpressure.enabled,true,Adaptación automática del consumo al ritmo de procesamiento.
+SparkSession,spark.serializer,KryoSerializer,Serializador binario rápido.
+Lectura Kafka,maxOffsetsPerTrigger,500000 / TOTAL_CONSUMERS,Backpressure dinámico inversamente proporcional al número de consumidores.
+Lectura Kafka,kafka.fetch.min.bytes,1048576,Tamaño mínimo de fetch (1 MB) para reducir frecuencia de polls.
+Lectura Kafka,kafka.max.partition.fetch.bytes,20971520,Tamaño máximo por partición y fetch (20 MB).
+Lectura Kafka,startingOffsets,earliest,Procesa desde el inicio del topic en cada ejecución.
+Stream raw_events,trigger,processingTime='10 seconds',"Persiste todos los eventos en Delta cada 10 s, modo append."
+Stream suspicious,filter / trigger,confidence < 0.7 / 5 s,"Filtra eventos sospechosos y los persiste cada 5 s, modo append."
+Stream statistics,window / trigger,30 s sliding / 10 s hop / 5 s,"Ventana deslizante con watermark de 1 min, agregaciones por camera_id, modo complete."
+Stream console,window / trigger,5 s / 5 s,"Métricas en consola para monitorización en vivo, modo complete."

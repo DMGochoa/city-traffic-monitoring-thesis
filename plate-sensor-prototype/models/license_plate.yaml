@@ -1,0 +1,6 @@
+path: ../data/processed/license_plate_dataset  # dataset no incluido en el repositorio
+train: train/images
+val: test/images
+
+names:
+  0: plate
